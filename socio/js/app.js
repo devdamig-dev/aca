@@ -124,10 +124,11 @@ function renderProfile(profileId) {
     const key = img.dataset.benefitImg;
     if (profile.benefits[key]) img.src = "./assets/" + profile.benefits[key];
   });
-  document.getElementById("history").style.setProperty("--history-image", 'url("./assets/' + profile.historyImage + '")');
+  document.getElementById("history").style.setProperty("--history-image", 'url("' + new URL("./assets/" + profile.historyImage, document.baseURI).href + '")');
   document.getElementById("form-profile").value = profileId;
 
   document.getElementById("protected-content").hidden = false;
+  document.getElementById("footer").hidden = false;
   document.body.classList.add("is-unlocked");
   document.getElementById("selector-status").textContent = "Seleccionaste: " + profile.label;
 
@@ -155,9 +156,8 @@ function goToLearn() {
 document.querySelectorAll(".profile-option").forEach(function (button) {
   button.addEventListener("click", function () {
     renderProfile(button.dataset.profile);
-    window.setTimeout(function () {
-      document.getElementById("profile-intro").scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 80);
+    document.getElementById("profile-title").focus({ preventScroll: true });
+    document.getElementById("profile-intro").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   });
 });
 
@@ -200,9 +200,18 @@ document.getElementById("join-form").addEventListener("focusin", function () {
 document.getElementById("join-form").addEventListener("submit", function (event) {
   event.preventDefault();
   const form = event.currentTarget;
-  const email = form.elements.email.value.trim();
+  if (!selectedProfile) {
+    goToJoin();
+    return;
+  }
+  form.elements.nombre.value = form.elements.nombre.value.trim();
+  form.elements.apellido.value = form.elements.apellido.value.trim();
+  form.elements.telefono.value = form.elements.telefono.value.trim();
+  form.elements.email.value = form.elements.email.value.trim();
+  const email = form.elements.email.value;
   const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
-  if (!form.checkValidity() || !emailPattern.test(email)) {
+  if (!form.checkValidity() || form.elements.nombre.value.length < 2 || form.elements.apellido.value.length < 2 || form.elements.telefono.value.replace(/\D/g, "").length < 8 || !emailPattern.test(email)) {
+    document.getElementById("form-status").textContent = "Revisá que el nombre, apellido, teléfono y email sean válidos.";
     form.reportValidity();
     return;
   }

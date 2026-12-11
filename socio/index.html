@@ -7,8 +7,8 @@
   <title>Seguí haciendo planes. ACA te acompaña | Automóvil Club Argentino</title>
   <meta name="description" content="Descubrí todo lo que podés disfrutar siendo Socio ACA: asistencia, beneficios, movilidad y experiencias para cada uno de tus planes.">
   <meta name="theme-color" content="#e70033">
-  <link rel="preload" href="../../fonts/FuturaStdMedium.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="../../fonts/FuturaStdBold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../fonts/FuturaStdMedium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../fonts/FuturaStdBold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
         <button class="button button--light" type="button" data-action="learn">Quiero saber más.</button>
       </div>
     </div>
-    <a class="hero__down" href="#selector" aria-label="Ir a las opciones de movilidad">↓</a>
+    
   </header>
 
   <section class="selector" id="selector" aria-labelledby="selector-title">
@@ -67,7 +67,7 @@
     <section class="profile-intro section-shell" id="profile-intro">
       <div class="section-heading">
         <p class="eyebrow" id="profile-eyebrow">TU MOVILIDAD, A TU MANERA</p>
-        <h2 id="profile-title">TODO PARA MOVERTE MEJOR</h2>
+        <h2 id="profile-title" tabindex="-1">TODO PARA MOVERTE MEJOR</h2>
         <p id="profile-description">Ser Socio ACA te permite contar con herramientas para gestionar tu movilidad, beneficios para ahorrar y asistencia cuando la necesitás.</p>
       </div>
       <div class="feature-track" id="feature-track">
@@ -274,8 +274,8 @@
             <label>Nombre<input name="nombre" type="text" autocomplete="given-name" minlength="2" required></label>
             <label>Apellido<input name="apellido" type="text" autocomplete="family-name" minlength="2" required></label>
           </div>
-          <label>Teléfono (con código de área)<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9() .-]{8,22}" required></label>
-          <label>Email<input name="email" type="email" autocomplete="email" pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" required></label>
+          <label>Teléfono (con código de área)<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{8,22}" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" required></label>
           <input type="hidden" name="perfil" id="form-profile">
           <input type="hidden" name="utm_source">
           <input type="hidden" name="utm_medium">
@@ -290,7 +290,7 @@
     </section>
   </main>
 
-  <footer class="footer" id="footer">
+  <footer class="footer" id="footer" hidden>
     <div class="footer__inner section-shell">
       <img class="footer__logo" src="../assets/graphics/aca-logo.svg" alt="Automóvil Club Argentino">
       <nav aria-label="Enlaces legales">

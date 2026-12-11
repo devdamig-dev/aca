@@ -5,7 +5,7 @@
 :root{
   --aca-red:#e70033;
   --aca-orange:#ff6a00;
-  --aca-yellow:#ffc900;
+  --aca-yellow:#fec901;
   --aca-ink:#080808;
   --aca-muted:#555;
   --aca-line:#dedede;
@@ -46,7 +46,7 @@ h1,h2,h3,p{margin-top:0}
 /* PROFILE GATE */
 .selector{position:relative;overflow:hidden;padding:72px 0 84px;color:#fff;background:radial-gradient(circle at 8% 0%,#9b0028 0,transparent 40%),linear-gradient(115deg,#3b0010 0%,#080808 72%)}
 .selector__inner{width:min(var(--content-width),calc(100% - 112px));margin:0 auto;text-align:center}
-.selector .eyebrow{margin-bottom:18px}
+.selector .eyebrow{margin-bottom:18px;color:#fff}
 .selector h2{max-width:920px;margin:0 auto 14px;font-size:clamp(42px,4.4vw,60px);line-height:1.08;font-weight:700;text-transform:uppercase;letter-spacing:-.025em}
 .selector__intro{max-width:880px;margin:0 auto 34px;font-size:21px;line-height:1.35}
 .profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}
@@ -60,6 +60,28 @@ h1,h2,h3,p{margin-top:0}
 .profile-option:hover{transform:translateY(-3px);box-shadow:0 14px 35px #0004}
 .profile-option.is-selected{border-color:var(--aca-yellow);box-shadow:0 0 0 2px var(--aca-orange),0 12px 35px #0005}
 .selector__status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Partner V2: desktop geometry from Figma 57:201 / 57:262. */
+@media (min-width:1001px){
+  .hero{align-items:flex-end}
+  .hero__content{padding:120px 0}
+  .hero__brand{font-family:Avenir,"Avenir Next",var(--font-body);font-size:20px;line-height:1.4;margin-bottom:24px;letter-spacing:0}
+  .hero h1{font-family:Avenir,"Avenir Next",var(--font-body);max-width:884px;font-size:clamp(62px,6.22vw,86px);line-height:1.02;letter-spacing:0;margin-bottom:24px}
+  .hero__lead{font-family:Avenir,"Avenir Next",var(--font-body);max-width:769px;font-size:24px;line-height:1.375;margin-bottom:24px}
+  .hero__actions{gap:16px}
+  .hero__actions .button{min-height:48px;padding:12px 48px;font-size:16px;line-height:24px;text-transform:uppercase}
+  .hero__actions .button--light{font-weight:700;border:2px solid #fff;padding-block:10px}
+  .selector{min-height:749px;padding:56px 0 151px;background:radial-gradient(ellipse at 0 0,#d00030 0,transparent 32%),radial-gradient(ellipse at 0 26%,#b14b0b 0,transparent 30%),#000}
+  .selector .eyebrow{font-family:Avenir,"Avenir Next",var(--font-body);font-size:24px;line-height:33px;margin-bottom:24px;letter-spacing:0}
+  .selector h2{font-family:Avenir,"Avenir Next",var(--font-body);max-width:none;font-size:clamp(42px,4.06vw,56px);line-height:64px;letter-spacing:0;margin-bottom:24px}
+  .selector__intro{font-family:Avenir,"Avenir Next",var(--font-body);max-width:none;font-size:24px;line-height:33px;margin-bottom:24px}
+  .profile-grid{gap:12px}
+  .profile-option{border-radius:13.348px}
+  .profile-option__content{gap:4px;left:28px;right:22px;bottom:24px;padding-right:38px}
+  .profile-option__content strong{font-family:Avenir,"Avenir Next",var(--font-body);font-size:26px;line-height:1.35}
+  .profile-option__content>span{font-size:20px;line-height:1.2}
+  .profile-option.is-selected{border-color:var(--aca-yellow);box-shadow:inset 0 0 0 1px var(--aca-orange)}
+}
 
 /* PROFILE-SPECIFIC FIRST CONTENT */
 .profile-intro{padding-top:94px;padding-bottom:90px}
