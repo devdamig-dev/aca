@@ -2,7 +2,7 @@
 
 [Vista de revisión](https://devdamig-dev.github.io/aca/socio/) · [Partner V2 en Figma](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=80-125)
 
-La landing es estática y se sirve desde `/socio/`. Para probarla localmente, ejecutar `python -m http.server 8000` en la raíz del repositorio y abrir `http://localhost:8000/socio/`. La raíz también contiene la carpeta compartida de fuentes.
+La landing es estática y se sirve desde `/socio/`. Para probarla localmente, ejecutar `python -m http.server 8000` en la raíz del repositorio y abrir `http://localhost:8000/socio/`.
 
 ## Recorridos
 
@@ -14,7 +14,7 @@ La landing es estática y se sirve desde `/socio/`. Para probarla localmente, ej
 ## Recursos
 
 - `index.html`, `css/styles.css` y `js/app.js` contienen la página. Los datos de los perfiles están en `PROFILE_DATA`. Los recursos de esta versión están en `assets/v2/` y se reutilizan los tres pósteres de `assets/`.
-- Si Avenir o Avenir Next no están disponibles en el dispositivo, se usa Nunito Sans local con licencia OFL. Las bajadas de los perfiles usan Futura del repositorio. Los íconos de Phosphor incluyen la licencia MIT.
+- Las bajadas usan Avenir Medium (500) o Avenir Next Medium instaladas en el dispositivo. Cuando no están disponibles se carga Nunito Sans Medium (500) desde `assets/v2/fonts/` con licencia OFL. Los íconos de Phosphor incluyen la licencia MIT.
 - La vista de revisión conserva `noindex,nofollow`. Los eventos `aca_profile_selected`, `aca_join_cta_click`, `aca_form_start` y `aca_form_submit_preview` quedan en `dataLayer`. El último solo registra la validación local.
 
 ## Pruebas de regresión
