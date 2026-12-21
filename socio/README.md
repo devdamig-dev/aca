@@ -8,25 +8,26 @@ La landing es estática y se sirve desde `/socio/`. Para probarla localmente, ej
 
 - Los dos botones del encabezado llevan al selector hasta que se elige un perfil. La selección habilita el contenido y el pie de página.
 - Autonomía, respaldo y aventuras tienen sus propios textos, destacados, foto de asociación, imágenes de beneficios y fondo institucional. Se puede cambiar de perfil sin recargar. Los datos y las UTM se conservan.
-- La versión móvil apila las opciones, cambia el orden de la promoción, permite deslizar las tarjetas y presenta las alianzas como desplegables. Conserva un carrusel de videos y uno de reseñas para evitar repetir las mismas reseñas de la maqueta móvil.
+- La versión móvil apila las opciones, cambia el orden de la promoción, permite deslizar las tarjetas y presenta las alianzas como desplegables.
+- El carrusel de Google muestra tres reseñas completas desde 1024 px, dos entre 761 y 1023 px y una hasta 760 px. Las flechas avanzan o retroceden una tarjeta por vez.
 - Los textos de descuentos y topes se renderizan en HTML. Se ampliaron las etiquetas para mostrar los importes completos.
 
 ## Recursos
 
-- `index.html`, `css/styles.css` y `js/app.js` contienen la página. Los datos de los perfiles están en `PROFILE_DATA`. Los recursos de esta versión están en `assets/v2/` y se reutilizan los tres pósteres de `assets/`.
+- `index.html`, `css/styles.css` y `js/app.js` contienen la página. Los datos de los perfiles están en `PROFILE_DATA`. Los recursos de esta versión están en `assets/v2/`.
 - Las bajadas usan Avenir Medium (500) o Avenir Next Medium instaladas en el dispositivo. Cuando no están disponibles se carga Nunito Sans Medium (500) desde `assets/v2/fonts/` con licencia OFL. Los íconos de Phosphor incluyen la licencia MIT.
 - La vista de revisión conserva `noindex,nofollow`. Los eventos `aca_profile_selected`, `aca_join_cta_click`, `aca_form_start` y `aca_form_submit_preview` quedan en `dataLayer`. El último solo registra la validación local.
 
 ## Pruebas de regresión
 
 1. Verificar el bloqueo inicial, la navegación con teclado y la selección de los tres perfiles. Cambiar de perfil y comprobar el título, las imágenes, el campo oculto y la persistencia de las UTM.
-2. Revisar los descuentos sin cortes, el desplazamiento de tarjetas, los controles de los dos carruseles, la apertura y el cierre del diálogo, el texto expandible y las preguntas frecuentes.
+2. Revisar los descuentos sin cortes, el desplazamiento de tarjetas, las flechas de reseñas en ambos sentidos, la última tarjeta completa, el texto expandible y las preguntas frecuentes.
 3. Alternar escritorio y móvil con un perfil elegido. Las tres alianzas deben mostrarse en escritorio y SportClub debe abrirse inicialmente en móvil.
 4. Probar valores vacíos, teléfono inválido y datos de prueba válidos. Confirmar que el formulario no transmite los datos ni dispara una conversión de alta real.
 
 ## Antes de publicar en ACA
 
 - Completar los importes de moto y auto. Validar promoción, topes, cobertura, respuestas de preguntas frecuentes y condiciones con ACA.
-- Recibir los videos y las reseñas autorizadas. Los pósteres, textos de muestra y avisos de vista previa no representan reproducción ni consultas a Google.
+- Reemplazar las reseñas de muestra por las autorizadas por ACA. La vista de revisión no consulta a Google.
 - Incorporar los enlaces definitivos de reseñas y bases de la campaña.
 - Integrar el destino real del formulario y validar altas. Incorporar el contenedor GTM aprobado y medir la conversión tras la confirmación del servidor.

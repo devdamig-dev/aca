@@ -188,34 +188,42 @@ summary::-webkit-details-marker{display:none}
 .alliance-card p{margin-top:13px;font-size:20px;line-height:1.4}
 .alliance-extra{display:none}
 
-/* Testimonios */
-.testimonials{padding-block:120px 102px}
-.testimonials .section-heading,.reviews .section-heading{display:grid;gap:14px}
-.testimonials .eyebrow,.reviews .eyebrow{color:var(--orange)}
-.testimonials .eyebrow{font-size:24px}
-.testimonials h2{max-width:min(790px,14.1em);line-height:1}
-.video-grid{display:flex;align-items:center;justify-content:center;gap:3.5%;margin:24px auto 16px}
-.video-card{position:relative;border-radius:16px;overflow:hidden;width:27.15%;aspect-ratio:317/478;background:#000}
-.video-card img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .25s}
-.video-card:hover img,.video-card:focus-visible img{opacity:.88}
-.video-card--featured{width:32.8%;aspect-ratio:383/579}
-.video-card--featured img{opacity:.88}
-.video-card--featured::before,.video-card--featured::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1}
-.video-card--featured::before{width:72px;height:72px;border-radius:50%;background:#1118}
-.video-card--featured::after{margin-left:3px;border-left:23px solid white;border-block:14px solid transparent}
+/* Reseñas de Google */
+.reviews .section-heading{display:grid;gap:14px}
 .carousel-controls{display:flex;gap:24px;justify-content:center;align-items:center}
 .carousel-controls button{display:grid;place-content:center;border-radius:50%;width:48px;height:48px;color:white;background:var(--warm);font:28px/1 Arial,sans-serif;transition:transform .18s}
 .carousel-controls button:hover{transform:scale(1.08)}
-.testimonials .carousel-controls button{background:radial-gradient(closest-side,transparent 60%,#fff 64%),var(--warm);font-size:22px}
 .reviews{padding-block:89px}
 body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../assets/v2/testimonials-mobile-bg.webp) center 25%/cover}
 .reviews h2{font-size:50px;line-height:1.08}
-.reviews .eyebrow{font-size:18px}
+.reviews .eyebrow{font-size:18px;color:var(--orange)}
 .reviews .section-heading>p:last-child{max-width:660px;font-size:18px;line-height:26px;margin:auto}
 .reviews .carousel-controls{margin:22px auto 40px}
-.review-list{display:flex;align-items:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;gap:24px}
+.review-list{
+  --reviews-shown:3;
+  --review-gap:24px;
+  display:flex;
+  gap:var(--review-gap);
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
 .review-list::-webkit-scrollbar,.feature-track::-webkit-scrollbar,.benefit-grid::-webkit-scrollbar{display:none}
-.review-card{flex:0 0 min(407px,100%);min-height:358px;scroll-snap-align:start;display:flex;flex-direction:column;padding:32px;border-radius:15px;color:#111;background:#f6f6f6}
+.review-card{
+  /* Repartir el ancho entre tarjetas completas, descontando solo los espacios interiores. */
+  flex:0 0 calc((100% + var(--review-gap)) / var(--reviews-shown) - var(--review-gap));
+  min-width:0;
+  min-height:358px;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  padding:32px;
+  border-radius:15px;
+  color:#111;
+  background:#f6f6f6;
+  overflow-wrap:anywhere;
+}
 .review-score{display:flex;align-items:center;justify-content:space-between;color:#ffb800;letter-spacing:3px;font-size:20px}
 .review-score b{display:grid;place-items:center;color:#555;letter-spacing:0;width:28px;height:28px;background:white;border-radius:50%;font-size:16px}
 .review-comment{margin:16px 0 4px;line-height:28px}
@@ -285,11 +293,6 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
 .footer a:hover,.footer button:hover{text-decoration:underline}
 .social{display:flex;gap:16px;margin-top:8px}
 .social a{padding-block:4px}
-.video-dialog{max-width:min(520px,calc(100% - 32px));padding:34px;border:0;border-radius:18px;box-shadow:0 20px 60px #0005}
-.video-dialog::backdrop{background:#0009}
-.video-dialog h2{margin:0 0 12px;font-size:28px}
-.video-dialog p{margin:0;line-height:1.4}
-.video-dialog__close{position:absolute;top:10px;right:14px;border:0;background:transparent;font-size:28px}
 .toast{position:fixed;left:50%;bottom:24px;z-index:50;max-width:calc(100% - 32px);padding:13px 18px;border-radius:999px;background:#161616;color:#fff;font-size:15px;box-shadow:0 8px 30px #0004;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
 .toast.is-visible{opacity:1;transform:translate(-50%,0)}
 .noscript{margin:0;padding:16px;background:#fff0c2;color:#111;text-align:center}
@@ -320,6 +323,9 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   .contact-form{padding:36px 28px;min-height:560px}
   .contact-form label{font-size:20px}
   .form-row{gap:18px}
+}
+@media(max-width:1023px){
+  .review-list{--reviews-shown:2}
 }
 @media(min-width:761px) and (max-width:940px){
   :root{--gutter:24px}
@@ -394,17 +400,13 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   .alliance-card summary::after{content:"";margin-left:auto;margin-right:3px}
   .alliance-card img{max-width:30%}
   .alliance-extra{display:inline}
-  .testimonials,.reviews,body[data-profile="aventuras"] .reviews{padding-block:56px;color:#111;background:white}
-  .testimonials{max-width:none;width:100%;color:white;background:linear-gradient(#0002,#0003),#333 url(../assets/v2/testimonials-mobile-bg.webp) center/cover;padding-inline:var(--gutter)}
-  .testimonials .eyebrow,.reviews .eyebrow{font-size:16px}
-  .testimonials h2,.reviews h2{font-size:clamp(28px,8.72vw,38px);line-height:1.06;max-width:350px}
-  .testimonials .section-heading>p:last-child,.reviews .section-heading>p:last-child{font-size:16px;line-height:24px}
-  .video-card{display:none}
-  .video-card--featured{display:block;width:min(292px,100%)}
-  .testimonials .carousel-controls button{background:var(--warm);font-size:28px}
+  .reviews,body[data-profile="aventuras"] .reviews{padding-block:56px;color:#111;background:white}
+  .reviews .eyebrow{font-size:16px}
+  .reviews h2{font-size:clamp(28px,8.72vw,38px);line-height:1.06;max-width:350px}
+  .reviews .section-heading>p:last-child{font-size:16px;line-height:24px}
   .reviews .carousel-controls{margin:18px auto 32px}
-  .review-list{gap:20px;margin-right:calc(-1 * var(--gutter));padding-right:var(--gutter)}
-  .review-card{flex-basis:min(292px,100%);min-height:322px;padding:24px}
+  .review-list{--reviews-shown:1;--review-gap:20px}
+  .review-card{min-height:322px;padding:24px}
   .review-comment{font-size:16px;line-height:24px}
   .reviews .button{margin-top:40px;padding-inline:24px}
   .assistance{padding-block:56px}

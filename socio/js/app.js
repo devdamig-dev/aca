@@ -166,16 +166,6 @@ document.querySelectorAll("[data-pending]").forEach(button => {
   button.addEventListener("click", () => showToast(button.dataset.pending));
 });
 
-// En esta vista de revisión solo hay pósteres, sin fuentes de video.
-const videos = document.getElementById("videos");
-document.querySelectorAll("[data-slide]").forEach(control => {
-  control.addEventListener("click", () => {
-    if (control.dataset.slide === "1") videos.append(videos.firstElementChild);
-    else videos.prepend(videos.lastElementChild);
-    Array.from(videos.children).forEach((card,i) => card.classList.toggle("video-card--featured", i === 1));
-  });
-});
-
 // Textos de la maqueta, identificados como muestras hasta recibir reseñas autorizadas.
 const reviewSamples = [
   "[Comentario largo] Se muestran hasta cinco líneas de la reseña original. Cuando el texto del cliente supera ese límite, se corta con puntos suspensivos y aparece el botón Leer más, que abre el comentario completo.",
@@ -209,26 +199,16 @@ new ResizeObserver(refreshReviews).observe(reviewList);
 document.fonts.ready.then(refreshReviews);
 document.querySelectorAll("[data-review]").forEach(control => {
   control.addEventListener("click", () => {
-    const step = reviewList.children[1].offsetLeft - reviewList.children[0].offsetLeft;
-    const max = reviewList.scrollWidth - reviewList.clientWidth;
-    const x = reviewList.scrollLeft;
-    const next = control.dataset.review === "1";
-    let left = next ? (x >= max - 1 ? 0 : x + step) : (x <= 1 ? max : x - step);
-    reviewList.scrollTo({left, behavior:behavior()});
-  });
-});
+    const { children, scrollWidth, clientWidth, scrollLeft } = reviewList;
+    if (children.length < 2 || scrollWidth <= clientWidth) return;
 
-document.querySelectorAll(".video-card").forEach(function (button) {
-  button.addEventListener("click", function () {
-    const dialog = document.getElementById("video-dialog");
-    if (typeof dialog.showModal === "function") dialog.showModal();
+    // Usar la separación real entre tarjetas para evitar acumular redondeos al navegar.
+    const step = children[1].getBoundingClientRect().left - children[0].getBoundingClientRect().left;
+    const positions = Math.round((scrollWidth - clientWidth) / step) + 1;
+    const current = Math.round(scrollLeft / step);
+    const next = (current + Number(control.dataset.review) + positions) % positions;
+    reviewList.scrollTo({ left: next * step, behavior: behavior() });
   });
-});
-document.querySelector(".video-dialog__close").addEventListener("click", function () {
-  document.getElementById("video-dialog").close();
-});
-document.getElementById("video-dialog").addEventListener("click", function (event) {
-  if (event.target === this) this.close();
 });
 
 document.querySelectorAll(".faq__items details").forEach(function (detail) {
