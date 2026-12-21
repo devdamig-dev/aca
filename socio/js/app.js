@@ -1,80 +1,38 @@
 const PROFILE_DATA = {
   autonomia: {
     label: "Moverte con autonomía",
-    eyebrow: "TU MOVILIDAD, A TU MANERA",
-    title: "TODO PARA MOVERTE MEJOR",
-    description: "Ser Socio ACA te permite contar con herramientas para gestionar tu movilidad, beneficios para ahorrar y asistencia cuando la necesitás.",
+    title: "Todo lo que necesitás para moverte, acá.",
+    description: "Ser Socio ACA es tener más autonomía para organizar tus planes, más beneficios para disfrutarlos y la tranquilidad de saber que contás con nosotros.",
     cards: [
-      { icon: "shield", title: "ASISTENCIA CUANDO LA NECESITÁS", copy: "Auxilio Mecánico 24/7 y asistencia geolocalizada ante imprevistos para moverte con confianza." },
-      { icon: "phone", title: "ACA MÓVIL, SIEMPRE A MANO", copy: "Llevá la documentación de tu vehículo y tu Seguro digital en el celular." },
-      { icon: "car", title: "BENEFICIOS QUE TE ACOMPAÑAN", copy: "Ahorrá en Combustibles, Lubricantes y Tiendas de nuestra Red de Estaciones." }
+      { icon: "shield-check", title: "Asistencia cuando la necesitás", copy: "Auxilio Mecánico 24/7 con asistencia geolocalizada en todo el país, para que te muevas con confianza." },
+      { icon: "device-mobile-camera", title: "Tu club, acá: en tu celular.", copy: "Accedé a tu credencial digital, consultá tus beneficios y encontrá los servicios de ACA estés donde estés." },
+      { icon: "seal-percent", title: "Beneficios que te siguen el ritmo", copy: "Ahorrá en Combustibles, Lubricantes y Tiendas de nuestra Red de Estaciones y aprovechá más tus recorridos cotidianos." }
     ],
-    ctaImage: "cta-autonomia.png",
-    historyImage: "history-autonomia.png",
-    benefits: {
-      fuel: "benefit-autonomia-combustible.png",
-      supermarkets: "benefit-autonomia-supermercados.png",
-      hotels: "benefit-autonomia-hoteles.png",
-      auxilio: "benefit-autonomia-auxilio.png",
-      restaurants: "benefit-autonomia-salidas.png",
-      auto: "benefit-autonomia-auto.png"
-    }
+    photoAlt: "Una pareja recorre la ruta junto al lago."
   },
   respaldo: {
     label: "Contar con respaldo y seguridad",
-    eyebrow: "LA TRANQUILIDAD DE CONTAR CON ACA",
-    title: "Que tus planes sean lo importante",
-    description: "Los recorridos cotidianos y las salidas en familia se disfrutan más cuando contás con respaldo. Ser Socio ACA es tener asistencia y servicios para moverte con más tranquilidad.",
+    title: "Más tranquilidad para toda la familia.",
+    description: "Desde los recorridos cotidianos hasta las vacaciones, ser Socio ACA es disfrutar más momentos juntos, con la confianza de saber que estamos acá.",
     cards: [
-      { icon: "tow", title: "AUXILIO MECÁNICO 24/7", copy: "Asistencia y remolque ante imprevistos en todo el país según tu cobertura." },
-      { icon: "pin", title: "SIEMPRE HAY UN ACA CERCA", copy: "Nuestra Red Hotelera y de Estaciones están presentes a lo largo y ancho del país." },
-      { icon: "shield", title: "EL RESPALDO TE ACOMPAÑA", copy: "Sea en tu auto o en otro vehículo, como Socio ACA contás con cobertura donde vos estés." }
+      { icon: "truck-trailer", title: "Auxilio Mecánico 24/7", copy: "Asistencia y remolque ante imprevistos en todo el país." },
+      { icon: "map-pin-area", title: "Siempre hay un ACA cerca", copy: "Nuestra Red Hotelera y Red de Estaciones te permiten contar con servicios a lo largo y ancho del país." },
+      { icon: "shield-check", title: "El respaldo va con vos", copy: "Sea en tu auto o en otro vehículo, como Socio ACA contás con cobertura donde vos estés." }
     ],
-    ctaImage: "cta-respaldo.png",
-    historyImage: "history-respaldo.png",
-    benefits: {
-      fuel: "benefit-respaldo-combustible.png",
-      supermarkets: "benefit-respaldo-supermercados.png",
-      hotels: "benefit-respaldo-hoteles.png",
-      auxilio: "benefit-respaldo-auxilio.png",
-      restaurants: "benefit-respaldo-salidas.png",
-      auto: "benefit-respaldo-auto.png"
-    }
+    photoAlt: "Una familia viaja en auto por la montaña."
   },
   aventuras: {
     label: "Disfrutar de nuevas aventuras",
-    eyebrow: "SIEMPRE HAY UN PRÓXIMO PLAN",
-    title: "mucho por descubrir. más para disfrutar",
-    description: "Ser Socio ACA te abre nuevas posibilidades para disfrutar tus planes con servicios, experiencias y beneficios que van más allá de la ruta.",
+    title: "Más aventuras. Menos preocupaciones.",
+    description: "Improvisá una escapada, descubrí nuevos destinos y compartí más experiencias con amigos. Ser Socio ACA es tener más libertad para animarte a más.",
     cards: [
-      { icon: "bed", title: "RED HOTELERA", copy: "Hoteles, hosterías, cabañas y opciones de alojamiento." },
-      { icon: "coffee", title: "PARADAS EN RUTA", copy: "Estaciones y propuestas gastronómicas en ruta." },
-      { icon: "compass", title: "MÁS EXPERIENCIAS", copy: "Beneficios en turismo, movilidad y actividades para disfrutar." }
+      { icon: "bed", title: "Un nuevo destino te espera", copy: "Hoteles, hosterías y centros recreativos de nuestra Red Hotelera para tus próximas escapadas." },
+      { icon: "coffee", title: "El camino también se disfruta", copy: "Hacé una pausa y recargá energías en nuestra Red de Estaciones y sus espacios gastronómicos." },
+      { icon: "compass", title: "Más motivos para salir", copy: "Aprovechá beneficios en turismo, movilidad y entretenimiento para compartir con amigos." }
     ],
-    ctaImage: "cta-aventuras.png",
-    historyImage: "history-aventuras.png",
-    benefits: {
-      fuel: "benefit-aventuras-combustible.png",
-      supermarkets: "benefit-aventuras-supermercados.png",
-      hotels: "benefit-aventuras-hoteles.png",
-      auxilio: "benefit-aventuras-auxilio.png",
-      restaurants: "benefit-aventuras-salidas.png",
-      auto: "benefit-aventuras-auto.png"
-    }
+    photoAlt: "Un grupo de amigos viaja con su perro cerca del lago."
   }
 };
-
-const ICONS = {
-  shield: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 26 7v8c0 6-4 10-10 14C10 25 6 21 6 15V7z"/><path d="m11 16 3 3 7-8"/></svg>',
-  phone: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="3"/><path d="M13 7h6M15 25h2"/></svg>',
-  car: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 19 3-8h18l3 8v6H4zM7 19h18M9 25v3m14-3v3M9 11l2-4h10l2 4"/></svg>',
-  tow: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 19 7 10h17l4 9v6H4zM7 19h20M9 25v3m14-3v3M9 10l2-4h9l3 4"/></svg>',
-  pin: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s10-10 10-17a10 10 0 1 0-20 0c0 7 10 17 10 17Z"/><circle cx="16" cy="12" r="3"/></svg>',
-  bed: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26V8m24 18V15M4 19h24M4 14h9a4 4 0 0 1 4 4v1M17 15h7a4 4 0 0 1 4 4"/></svg>',
-  coffee: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12h18v9a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM24 15h2a4 4 0 0 1 0 8h-3M10 6c0-2 2-2 2-4m6 4c0-2 2-2 2-4"/></svg>',
-  compass: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m21 11-3 8-7 3 3-8z"/></svg>'
-};
-
 let selectedProfile = null;
 let formStarted = false;
 let toastTimer = null;
@@ -105,67 +63,159 @@ function renderProfile(profileId) {
     button.setAttribute("aria-pressed", isActive ? "true" : "false");
   });
 
-  document.getElementById("profile-eyebrow").textContent = profile.eyebrow;
+  document.body.dataset.profile = profileId;
   document.getElementById("profile-title").textContent = profile.title;
   document.getElementById("profile-description").textContent = profile.description;
+  const track = document.getElementById("feature-track");
+  const template = document.getElementById("feature-template");
+  track.replaceChildren(...profile.cards.map(card => {
+    const feature = template.content.firstElementChild.cloneNode(true);
+    feature.querySelector("h3").textContent = card.title;
+    feature.querySelector("p").textContent = card.copy;
+    setIcon(feature.querySelector(".feature-card__icon"), card.icon);
+    return feature;
+  }));
 
-  profile.cards.forEach(function (card, index) {
-    const title = document.querySelector('[data-feature-title="' + index + '"]');
-    const copy = document.querySelector('[data-feature-copy="' + index + '"]');
-    const icon = document.querySelector('[data-feature-icon="' + index + '"]');
-    if (title) title.textContent = card.title;
-    if (copy) copy.textContent = card.copy;
-    if (icon) icon.innerHTML = ICONS[card.icon] || ICONS.car;
-  });
-
-  document.getElementById("plan-image").src = "./assets/" + profile.ctaImage;
-  document.getElementById("plan-image").alt = "Socios ACA disfrutando un viaje";
-  document.querySelectorAll("[data-benefit-img]").forEach(function (img) {
+  const photo = document.getElementById("plan-image");
+  photo.src = "./assets/v2/cta-" + profileId + ".webp";
+  photo.alt = profile.photoAlt;
+  document.querySelectorAll("[data-benefit-img]").forEach(img => {
     const key = img.dataset.benefitImg;
-    if (profile.benefits[key]) img.src = "./assets/" + profile.benefits[key];
+    img.src = "./assets/v2/" + (key === "boxes" ? key : profileId + "-" + key) + ".webp";
   });
-  document.getElementById("history").style.setProperty("--history-image", 'url("' + new URL("./assets/" + profile.historyImage, document.baseURI).href + '")');
+  document.querySelector('[data-benefit-img="salidas"] ~ .benefit-card__content p').textContent =
+    profileId === "autonomia" ? "Disfrutá beneficios en gastronomía, entretenimiento y actividades para compartir." :
+      "Gastronomía, entretenimiento y actividades para compartir.";
+  document.getElementById("history").style.setProperty("--history-image",
+    'url("' + new URL("./assets/v2/history-" + profileId + ".webp", document.baseURI).href + '")');
   document.getElementById("form-profile").value = profileId;
-
+  document.getElementById("form-status").textContent = "";
   document.getElementById("protected-content").hidden = false;
   document.getElementById("footer").hidden = false;
-  document.body.classList.add("is-unlocked");
   document.getElementById("selector-status").textContent = "Seleccionaste: " + profile.label;
 
+  track.scrollLeft = 0;
+  document.getElementById("benefit-grid").scrollLeft = 0;
+  document.getElementById("review-list").scrollLeft = 0;
+  updateBenefitText();
   trackEvent("aca_profile_selected", { profile: profileId, profile_label: profile.label });
 }
 
-function goToJoin() {
-  if (!selectedProfile) {
-    document.getElementById("selector").scrollIntoView({ behavior: "smooth", block: "start" });
-    showToast("Elegí una forma de moverte para continuar.");
-    return;
+function setIcon(element, icon) {
+  const url = new URL("./assets/v2/icons/" + icon + ".svg", document.baseURI);
+  element.style.setProperty("--icon", 'url("' + url.href + '")');
+}
+document.querySelectorAll("[data-icon]").forEach(el => setIcon(el, el.dataset.icon));
+
+const small = window.matchMedia("(max-width: 760px)");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const behavior = () => reduceMotion.matches ? "instant" : "smooth";
+const alliances = Array.from(document.querySelectorAll(".alliance-card"));
+
+function updateBenefitText() {
+  document.getElementById("benefit-verb").textContent =
+    selectedProfile === "autonomia" || small.matches ? "podés" : "podrías";
+  if (selectedProfile === "autonomia") {
+    const copy = document.querySelector(".feature-card:last-child p");
+    copy.textContent = small.matches ? "Ahorrá en Combustibles, Lubricantes y Tiendas de nuestra Red de Estaciones." :
+      PROFILE_DATA.autonomia.cards[2].copy;
   }
-  document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
-  trackEvent("aca_join_cta_click", { profile: selectedProfile });
+}
+function updateLayout() {
+  alliances.forEach((item, index) => {
+    item.open = !small.matches || index === 0;
+    item.querySelector("summary").tabIndex = small.matches ? 0 : -1;
+  });
+  updateBenefitText();
+}
+alliances.forEach(item => {
+  item.querySelector("summary").addEventListener("click", event => {
+    if (!small.matches) event.preventDefault();
+  });
+});
+updateLayout();
+small.addEventListener("change", updateLayout);
+
+function navigateTo(id, focusId) {
+  if (focusId) document.getElementById(focusId).focus({preventScroll:true});
+  document.getElementById(id).scrollIntoView({behavior:behavior(), block:"start"});
 }
 
-function goToLearn() {
-  if (!selectedProfile) {
-    document.getElementById("selector").scrollIntoView({ behavior: "smooth", block: "start" });
-  } else {
-    document.getElementById("profile-intro").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-}
-
-document.querySelectorAll(".profile-option").forEach(function (button) {
-  button.addEventListener("click", function () {
+document.querySelectorAll(".profile-option").forEach(button => {
+  button.addEventListener("click", () => {
     renderProfile(button.dataset.profile);
-    document.getElementById("profile-title").focus({ preventScroll: true });
-    document.getElementById("profile-intro").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    navigateTo("profile-intro", "profile-title");
   });
 });
 
-document.querySelectorAll('[data-action="join"]').forEach(function (button) {
-  button.addEventListener("click", goToJoin);
+function goToJoin() {
+  if (!selectedProfile) {
+    navigateTo("selector", "selector-title");
+    showToast("Elegí una forma de moverte para continuar.");
+    return;
+  }
+  navigateTo("contact", "contact");
+  trackEvent("aca_join_cta_click", {profile:selectedProfile});
+}
+document.querySelectorAll('[data-action="join"]').forEach(button => button.addEventListener("click", goToJoin));
+document.querySelector('[data-action="learn"]').addEventListener("click", () => {
+  if (selectedProfile) navigateTo("profile-intro","profile-title");
+  else navigateTo("selector","selector-title");
 });
-document.querySelectorAll('[data-action="learn"]').forEach(function (button) {
-  button.addEventListener("click", goToLearn);
+document.querySelectorAll("[data-pending]").forEach(button => {
+  button.addEventListener("click", () => showToast(button.dataset.pending));
+});
+
+// En esta vista de revisión solo hay pósteres, sin fuentes de video.
+const videos = document.getElementById("videos");
+document.querySelectorAll("[data-slide]").forEach(control => {
+  control.addEventListener("click", () => {
+    if (control.dataset.slide === "1") videos.append(videos.firstElementChild);
+    else videos.prepend(videos.lastElementChild);
+    Array.from(videos.children).forEach((card,i) => card.classList.toggle("video-card--featured", i === 1));
+  });
+});
+
+// Textos de la maqueta, identificados como muestras hasta recibir reseñas autorizadas.
+const reviewSamples = [
+  "[Comentario largo] Se muestran hasta cinco líneas de la reseña original. Cuando el texto del cliente supera ese límite, se corta con puntos suspensivos y aparece el botón Leer más, que abre el comentario completo.",
+  "[Comentario corto] Entra completo, sin botón.",
+  "[Comentario medio] Ocupa unas tres líneas y muestra cómo conviven reseñas de distinto largo.",
+  "[Cuarta reseña]",
+  "[Quinta reseña]"
+];
+const reviewList = document.getElementById("review-list");
+reviewSamples.forEach((text, i) => {
+  const card = document.getElementById("review-template").content.firstElementChild.cloneNode(true);
+  const comment = card.querySelector(".review-comment");
+  comment.textContent = text;
+  comment.id = "review-" + i;
+  const toggle = card.querySelector(".review-more");
+  toggle.setAttribute("aria-controls", comment.id);
+  toggle.addEventListener("click", () => {
+    const expanded = comment.classList.toggle("expanded");
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "Leer menos" : "Leer más";
+  });
+  reviewList.append(card);
+});
+function refreshReviews() {
+  reviewList.querySelectorAll(".review-comment").forEach(comment => {
+    if (!comment.clientHeight || comment.classList.contains("expanded")) return;
+    comment.nextElementSibling.hidden = comment.scrollHeight <= comment.clientHeight + 1;
+  });
+}
+new ResizeObserver(refreshReviews).observe(reviewList);
+document.fonts.ready.then(refreshReviews);
+document.querySelectorAll("[data-review]").forEach(control => {
+  control.addEventListener("click", () => {
+    const step = reviewList.children[1].offsetLeft - reviewList.children[0].offsetLeft;
+    const max = reviewList.scrollWidth - reviewList.clientWidth;
+    const x = reviewList.scrollLeft;
+    const next = control.dataset.review === "1";
+    let left = next ? (x >= max - 1 ? 0 : x + step) : (x <= 1 ? max : x - step);
+    reviewList.scrollTo({left, behavior:behavior()});
+  });
 });
 
 document.querySelectorAll(".video-card").forEach(function (button) {
@@ -223,11 +273,4 @@ const query = new URLSearchParams(window.location.search);
 ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (key) {
   const input = document.querySelector('[name="' + key + '"]');
   if (input) input.value = query.get(key) || "";
-});
-
-document.querySelectorAll('a[href="#footer"]').forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-    showToast("Falta vincular la URL legal oficial de ACA.");
-  });
 });

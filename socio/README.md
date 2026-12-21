@@ -1,43 +1,32 @@
-# ACA — Landing «Seguí haciendo planes»
+# ACA · Seguí haciendo planes
 
-Preview implementado en el repositorio `devdamig-dev/aca`, dentro de `/socio/`. La landing existente en la raíz del repositorio no se modifica.
+[Vista de revisión](https://devdamig-dev.github.io/aca/socio/) · [Partner V2 en Figma](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=80-125)
 
-## Flujo
+La landing es estática y se sirve desde `/socio/`. Para probarla localmente, ejecutar `python -m http.server 8000` en la raíz del repositorio y abrir `http://localhost:8000/socio/`. La raíz también contiene la carpeta compartida de fuentes.
 
-- Hero institucional y selector obligatorio de tres perfiles.
-- El resto del contenido y el footer permanecen ocultos hasta que el visitante elige un perfil.
-- La selección actualiza el primer bloque de contenidos, la imagen de asociación, las fotografías de beneficios y el fondo institucional.
-- Los tres recorridos comparten una misma estructura responsive.
+## Recorridos
 
-## Alcance implementado
+- Los dos botones del encabezado llevan al selector hasta que se elige un perfil. La selección habilita el contenido y el pie de página.
+- Autonomía, respaldo y aventuras tienen sus propios textos, destacados, foto de asociación, imágenes de beneficios y fondo institucional. Se puede cambiar de perfil sin recargar. Los datos y las UTM se conservan.
+- La versión móvil apila las opciones, cambia el orden de la promoción, permite deslizar las tarjetas y presenta las alianzas como desplegables. Conserva un carrusel de videos y uno de reseñas para evitar repetir las mismas reseñas de la maqueta móvil.
+- Los textos de descuentos y topes se renderizan en HTML. Se ampliaron las etiquetas para mostrar los importes completos.
 
-- Hero y selector de perfiles.
-- Contenido dinámico para autonomía, respaldo y aventuras.
-- CTA de asociación y pasos para iniciar el alta.
-- Banner emocional, beneficios y alianzas.
-- Testimonios, paso a paso del auxilio, trayectoria, FAQ, formulario y footer.
-- Adaptación mobile first: tarjetas horizontales deslizables, acordeones y secciones apiladas.
-- Captura de UTMs y eventos en `dataLayer` si GTM se incorpora más adelante.
+## Recursos
 
-## Pendientes antes de producción
+- `index.html`, `css/styles.css` y `js/app.js` contienen la página. Los datos de los perfiles están en `PROFILE_DATA`. Los recursos de esta versión están en `assets/v2/` y se reutilizan los tres pósteres de `assets/`.
+- Si Avenir o Avenir Next no están disponibles en el dispositivo, se usa Nunito Sans local con licencia OFL. Las bajadas de los perfiles usan Futura del repositorio. Los íconos de Phosphor incluyen la licencia MIT.
+- La vista de revisión conserva `noindex,nofollow`. Los eventos `aca_profile_selected`, `aca_join_cta_click`, `aca_form_start` y `aca_form_submit_preview` quedan en `dataLayer`. El último solo registra la validación local.
 
-1. Conectar el formulario a un endpoint real de ACA. En esta preview valida los campos, pero no envía ni persiste leads.
-2. Vincular los tres videos reales de testimonios. El prototipo muestra sus posters y avisa que faltan los archivos/enlaces definitivos.
-3. Reconciliar el texto «Kilometraje ilimitado» que figura en el Figma con la condición comercial informada por ACA: kilómetros incluidos y luego $2.200 por km.
-4. El Figma Partner V2 no incluye la calculadora interactiva solicitada en el brief anterior. Esta réplica respeta el diseño entregado; confirmar si la calculadora debe reincorporarse antes de producción.
-5. Validar la afirmación «tu cuota ya está cubierta» y los topes/condiciones de beneficios.
-6. Reemplazar los enlaces legales de prueba por las URLs oficiales de ACA.
-7. Revisar precios «desde» de las categorías de socio, que aparecen sin importe en el diseño.
-8. Agregar el contenedor GTM definitivo y validar eventos/conversiones reales.
+## Pruebas de regresión
 
-## Archivos
+1. Verificar el bloqueo inicial, la navegación con teclado y la selección de los tres perfiles. Cambiar de perfil y comprobar el título, las imágenes, el campo oculto y la persistencia de las UTM.
+2. Revisar los descuentos sin cortes, el desplazamiento de tarjetas, los controles de los dos carruseles, la apertura y el cierre del diálogo, el texto expandible y las preguntas frecuentes.
+3. Alternar escritorio y móvil con un perfil elegido. Las tres alianzas deben mostrarse en escritorio y SportClub debe abrirse inicialmente en móvil.
+4. Probar valores vacíos, teléfono inválido y datos de prueba válidos. Confirmar que el formulario no transmite los datos ni dispara una conversión de alta real.
 
-- `index.html`: estructura y contenido.
-- `css/styles.css`: estilos responsive y tipografías locales existentes en el repositorio.
-- `js/app.js`: selección de perfil, personalización, FAQ, CTA y validación de formulario.
-- `assets/`: imágenes exportadas del diseño de Figma.
+## Antes de publicar en ACA
 
-## Estado
-
-IMPLEMENTADO: estructura HTML/CSS/JS y flujo de selección.
-PENDIENTE: validación visual en navegadores reales, conexión del formulario, videos, calculadora y tracking de producción.
+- Completar los importes de moto y auto. Validar promoción, topes, cobertura, respuestas de preguntas frecuentes y condiciones con ACA.
+- Recibir los videos y las reseñas autorizadas. Los pósteres, textos de muestra y avisos de vista previa no representan reproducción ni consultas a Google.
+- Incorporar los enlaces definitivos de reseñas y bases de la campaña.
+- Integrar el destino real del formulario y validar altas. Incorporar el contenedor GTM aprobado y medir la conversión tras la confirmación del servidor.
