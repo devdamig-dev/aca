@@ -202,6 +202,9 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
 .review-list{
   --reviews-shown:3;
   --review-gap:24px;
+  --visible-reviews:min(var(--reviews-shown),var(--review-count,3));
+  max-width:calc(var(--review-count,3) * 440px);
+  margin-inline:auto;
   display:flex;
   gap:var(--review-gap);
   overflow-x:auto;
@@ -209,10 +212,11 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   scroll-snap-type:x mandatory;
   scrollbar-width:none;
 }
+.carousel-controls[hidden]+.review-list{margin-top:32px}
 .review-list::-webkit-scrollbar,.feature-track::-webkit-scrollbar,.benefit-grid::-webkit-scrollbar{display:none}
 .review-card{
   /* Repartir el ancho entre tarjetas completas, descontando solo los espacios interiores. */
-  flex:0 0 calc((100% + var(--review-gap)) / var(--reviews-shown) - var(--review-gap));
+  flex:0 0 calc((100% + var(--review-gap)) / var(--visible-reviews) - var(--review-gap));
   min-width:0;
   min-height:358px;
   scroll-snap-align:start;
@@ -224,16 +228,21 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   background:#f6f6f6;
   overflow-wrap:anywhere;
 }
-.review-score{display:flex;align-items:center;justify-content:space-between;color:#ffb800;letter-spacing:3px;font-size:20px}
-.review-score b{display:grid;place-items:center;color:#555;letter-spacing:0;width:28px;height:28px;background:white;border-radius:50%;font-size:16px}
-.review-comment{margin:16px 0 4px;line-height:28px}
+.review-score{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.review-score span{color:#db8900;font:20px/1.4 Arial,sans-serif;letter-spacing:2px;white-space:nowrap}
+.review-original{font-size:14px;color:#444;text-underline-offset:3px}
+.review-comment{margin:16px 0 4px;line-height:28px;white-space:pre-line}
 .review-comment:not(.expanded){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
 .review-more{align-self:flex-start;text-decoration:underline;font-size:16px;font-weight:700}
 .review-author{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:16px;padding-top:24px}
-.review-author>span{display:grid;place-items:center;background:#dedede;border-radius:50%;width:44px;height:44px;font-size:12px}
+.review-author img{flex:none;border-radius:50%;object-fit:cover}
+.review-name{font-weight:800;text-decoration:none}
+.review-name[href]:hover{text-decoration:underline}
 .review-author small{display:block;font-size:14px;color:#555}
+.review-source{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px auto 0;width:fit-content;padding:10px 14px;background:white;color:#444;font-size:14px;text-align:center;border-radius:10px}
+.review-source img{width:98px;height:18px}
 .reviews .button,.assistance .button{width:fit-content;display:flex;margin:48px auto 0}
-.reviews .button{font-size:14px;font-weight:800;padding-inline:32px}
+.reviews .button{font-size:14px;font-weight:800;padding-inline:32px;text-decoration:none}
 
 /* Auxilio e historia */
 .assistance{padding-block:120px}
@@ -285,13 +294,12 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
 .contact-form button{margin-top:16px}
 .form-status{color:#a40028;font-size:16px;line-height:1.4}
 .form-status:empty{display:none}
-.footer{background:radial-gradient(ellipse 35% 115% at 100% 104%,#ef6700,transparent 98%),var(--yellow);color:#fff}
-.footer__inner{width:min(1280px,100%);margin:auto;min-height:269px;display:flex;justify-content:space-between;padding:36px 32px}
-.footer .aca-mark,.social img{filter:brightness(0) invert(1)}
-.footer nav{align-self:flex-end;display:grid;justify-items:end;gap:6px;font-size:16px;font-weight:700}
+.footer{background:radial-gradient(ellipse 35% 115% at 100% 104%,#f37805,transparent 98%),var(--yellow);color:#000}
+.footer__inner{width:min(1280px,100%);margin:auto;min-height:269px;display:flex;justify-content:space-between;padding:36px 24px}
+.footer nav{align-self:flex-end;display:grid;justify-items:end;gap:4px;font-size:14px;font-weight:500}
 .footer a{text-decoration:none}
 .footer a:hover,.footer button:hover{text-decoration:underline}
-.social{display:flex;gap:16px;margin-top:8px}
+.social{display:flex;gap:18px}
 .social a{padding-block:4px}
 .toast{position:fixed;left:50%;bottom:24px;z-index:50;max-width:calc(100% - 32px);padding:13px 18px;border-radius:999px;background:#161616;color:#fff;font-size:15px;box-shadow:0 8px 30px #0004;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
 .toast.is-visible{opacity:1;transform:translate(-50%,0)}
@@ -431,7 +439,7 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   .contact-form h3{font-size:26px}
   .contact-form label{font-size:22px}
   .contact-form .button{padding-inline:16px}
-  .footer{background:radial-gradient(ellipse 95% 118% at 90% 0,var(--yellow) 28%,#fa9000 72%,#ef5403)}
+  .footer{background:radial-gradient(ellipse 70% 90% at 100% 104%,#f37805,transparent 98%),var(--yellow)}
   .footer__inner{max-width:592px;min-height:241px;padding:20px 24px;flex-direction:column;gap:20px}
   .footer nav{align-self:flex-start;justify-items:start;font-size:14px}
   .toast{bottom:14px;width:calc(100% - 28px);border-radius:12px;text-align:center}

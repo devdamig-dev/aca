@@ -166,20 +166,57 @@ document.querySelectorAll("[data-pending]").forEach(button => {
   button.addEventListener("click", () => showToast(button.dataset.pending));
 });
 
-// Textos de la maqueta, identificados como muestras hasta recibir reseñas autorizadas.
-const reviewSamples = [
-  "[Comentario largo] Se muestran hasta cinco líneas de la reseña original. Cuando el texto del cliente supera ese límite, se corta con puntos suspensivos y aparece el botón Leer más, que abre el comentario completo.",
-  "[Comentario corto] Entra completo, sin botón.",
-  "[Comentario medio] Ocupa unas tres líneas y muestra cómo conviven reseñas de distinto largo.",
-  "[Cuarta reseña]",
-  "[Quinta reseña]"
-];
+// La ficha queda accesible aunque el sitio sea estático o Google no responda.
 const reviewList = document.getElementById("review-list");
-reviewSamples.forEach((text, i) => {
+const reviewSection = document.getElementById("reviews");
+const reviewControls = reviewSection.querySelector(".carousel-controls");
+
+function reviewUrl(value, allowedHosts) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    if (allowedHosts && !allowedHosts.some(host =>
+      url.hostname === host || url.hostname.endsWith("." + host)
+    )) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+const mapsUrl = value => reviewUrl(value, ["google.com", "maps.app.goo.gl", "maps.google.com.ar"]);
+
+function buildReview(review, index) {
+  const original = mapsUrl(review?.googleMapsUri);
+  const author = review?.authorAttribution;
+  const stars = review?.rating;
+  if (!original || !author?.displayName || !Number.isInteger(stars) || stars < 1 || stars > 5) return null;
+
   const card = document.getElementById("review-template").content.firstElementChild.cloneNode(true);
+  const score = card.querySelector(".review-score span");
+  score.textContent = "★".repeat(stars) + "☆".repeat(5 - stars);
+  score.setAttribute("aria-label", stars + " de 5 estrellas");
+  card.querySelector(".review-original").href = original;
+
+  const label = card.querySelector(".review-name");
+  label.textContent = author.displayName;
+  const profile = mapsUrl(author.uri);
+  if (profile) label.href = profile;
+  const photo = reviewUrl(author.photoUri, ["googleusercontent.com", "gstatic.com"]);
+  if (photo) {
+    const avatar = card.querySelector("img");
+    avatar.addEventListener("error", () => { avatar.hidden = true; }, { once: true });
+    avatar.src = photo;
+    avatar.hidden = false;
+  }
+  card.querySelector("small").textContent = review.relativePublishTimeDescription || "";
+
   const comment = card.querySelector(".review-comment");
-  comment.textContent = text;
-  comment.id = "review-" + i;
+  const body = review.originalText || review.text;
+  comment.textContent = body?.text || "";
+  if (body?.languageCode) comment.lang = body.languageCode;
+  comment.id = "review-" + index;
   const toggle = card.querySelector(".review-more");
   toggle.setAttribute("aria-controls", comment.id);
   toggle.addEventListener("click", () => {
@@ -187,9 +224,74 @@ reviewSamples.forEach((text, i) => {
     toggle.setAttribute("aria-expanded", String(expanded));
     toggle.textContent = expanded ? "Leer menos" : "Leer más";
   });
-  reviewList.append(card);
-});
+  return card;
+}
+
+function showReviews(place) {
+  if (place?.id !== "ChIJc8-0_WG1vJURlPXyIQVjZdw") return;
+  const link = mapsUrl(place.googleMapsLinks?.reviewsUri);
+  if (link) document.getElementById("all-reviews").href = link;
+  if (!Array.isArray(place.reviews)) return;
+  const cards = place.reviews.map(buildReview).filter(Boolean);
+  if (!cards.length) return;
+
+  const providers = document.getElementById("review-providers");
+  for (const source of place.attributions || []) {
+    if (!source?.provider) continue;
+    const uri = reviewUrl(source.providerUri);
+    const credit = document.createElement(uri ? "a" : "span");
+    credit.textContent = source.provider;
+    if (uri) {
+      credit.href = uri;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+    }
+    if (providers.childElementCount) providers.append(", ");
+    providers.append(credit);
+  }
+  providers.hidden = !providers.childElementCount;
+  reviewList.replaceChildren(...cards);
+  reviewList.style.setProperty("--review-count", cards.length);
+  reviewList.hidden = false;
+  document.getElementById("review-source").hidden = false;
+  refreshReviews();
+}
+
+async function loadReviews() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5500);
+  try {
+    const response = await fetch("./api/google-reviews.php", {
+      headers: { Accept: "application/json" },
+      credentials: "omit",
+      cache: "no-store",
+      signal: controller.signal
+    });
+    if (response.ok && response.headers.get("content-type")?.includes("application/json")) {
+      showReviews(await response.json());
+    }
+  } catch {
+    // El enlace directo sigue disponible sin inventar reseñas ni reintentar consultas facturables.
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// Consultar una sola vez cuando la sección esté a la vista. GitHub Pages no ejecuta PHP.
+if (/^https?:$/.test(location.protocol) && !location.hostname.endsWith(".github.io") &&
+    "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!selectedProfile || !entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadReviews();
+  });
+  observer.observe(reviewSection);
+}
+
 function refreshReviews() {
+  if (!reviewList.clientWidth) return;
+  reviewControls.hidden = reviewList.scrollWidth <= reviewList.clientWidth + 1;
+  reviewList.tabIndex = reviewControls.hidden ? -1 : 0;
   reviewList.querySelectorAll(".review-comment").forEach(comment => {
     if (!comment.clientHeight || comment.classList.contains("expanded")) return;
     comment.nextElementSibling.hidden = comment.scrollHeight <= comment.clientHeight + 1;

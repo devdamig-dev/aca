@@ -10,7 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v2/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v2/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./css/styles.css?v=80-125-4">
+  <link rel="stylesheet" href="./css/styles.css?v=2345-1105">
 </head>
 <body>
   <header class="hero" id="top">
@@ -157,22 +157,33 @@
         <div class="section-heading">
           <p class="eyebrow">Experiencias reales</p>
           <h2 id="review-title">¿Qué significa<br>ser Socio ACA?</h2>
-          <p>La mejor forma de conocer lo que significa ser Socio ACA es escuchar a quienes ya cuentan con nuestros servicios y beneficios.</p>
+          <p>Conocé las opiniones de quienes visitaron la sede central del ACA en Av. del Libertador 1850, Ciudad de Buenos Aires.</p>
         </div>
-        <div class="carousel-controls" role="group" aria-label="Reseñas de Google">
+        <div class="carousel-controls" role="group" aria-label="Reseñas de Google" hidden>
           <button type="button" data-review="-1" aria-label="Reseña anterior" aria-controls="review-list">←</button>
           <button type="button" data-review="1" aria-label="Reseña siguiente" aria-controls="review-list">→</button>
         </div>
-        <ul class="review-list" id="review-list" aria-label="Reseñas de muestra" tabindex="0"></ul>
+        <ul class="review-list" id="review-list" aria-label="Reseñas de la sede central del ACA en Google Maps" tabindex="0" hidden></ul>
+        <div class="review-source" id="review-source" hidden>
+          <span>Reseñas ordenadas por relevancia en</span>
+          <img width="98" height="18" src="./assets/v2/google-maps.svg" alt="Google Maps">
+          <span id="review-providers" hidden></span>
+        </div>
         <template id="review-template">
           <li class="review-card">
-            <div class="review-score"><span role="img" aria-label="5 de 5 estrellas">★★★★★</span><b aria-hidden="true">G</b></div>
-            <p class="review-comment"></p>
+            <div class="review-score">
+              <span role="img"></span>
+              <a class="review-original" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+            </div>
+            <p class="review-comment" dir="auto"></p>
             <button class="review-more" type="button" aria-expanded="false" hidden>Leer más</button>
-            <div class="review-author"><span aria-hidden="true">Foto</span><div><b>[Nombre y apellido]</b><small>Hace [0] meses</small></div></div>
+            <div class="review-author">
+              <img alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" hidden>
+              <div><a class="review-name" dir="auto" target="_blank" rel="noopener noreferrer"></a><small></small></div>
+            </div>
           </li>
         </template>
-        <button class="button button--yellow" type="button" data-pending="Falta el enlace a la ficha de Google de ACA.">Ver todas las reseñas en Google</button>
+        <a class="button button--yellow" id="all-reviews" href="https://www.google.com/maps/place/Autom%C3%B3vil+Club+Argentino+Sede+Central/@-34.5830617,-58.4000695,17z/data=!4m8!3m7!1s0x95bcb561fdb4cf73:0xdc65630521f2f594!8m2!3d-34.5830617!4d-58.4000695!9m1!1b1!16s%2Fg%2F1_lx46l_" target="_blank" rel="noopener noreferrer">Ver todas las reseñas en Google</a>
       </div>
     </section>
 
@@ -276,6 +287,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript">Para elegir tu experiencia y continuar, habilitá JavaScript en tu navegador.</p></noscript>
-  <script src="./js/app.js?v=80-125-4" defer></script>
+  <script src="./js/app.js?v=2345-1105" defer></script>
 </body>
 </html>
