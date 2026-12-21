@@ -10,7 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v2/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v2/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./css/styles.css?v=recorridos-1">
+  <link rel="stylesheet" href="./css/styles.css?v=faq-flechas-1">
 </head>
 <body>
   <header class="hero" id="top">
@@ -163,8 +163,12 @@
           <p>Conocé las opiniones de quienes visitaron la sede central del ACA en Av. del Libertador 1850, Ciudad de Buenos Aires.</p>
         </div>
         <div class="carousel-controls" role="group" aria-label="Reseñas de Google" hidden>
-          <button type="button" data-review="-1" aria-label="Reseña anterior" aria-controls="review-list">←</button>
-          <button type="button" data-review="1" aria-label="Reseña siguiente" aria-controls="review-list">→</button>
+          <button type="button" data-review="-1" aria-label="Reseña anterior" aria-controls="review-list">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" data-review="1" aria-label="Reseña siguiente" aria-controls="review-list">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </button>
         </div>
         <ul class="review-list" id="review-list" aria-label="Reseñas de la sede central del ACA en Google Maps" tabindex="0" hidden></ul>
         <div class="review-source" id="review-source" hidden>
@@ -234,11 +238,31 @@
         <p>¿Tenés dudas? Estamos acá para ayudarte a resolverlas.</p>
       </div>
       <div class="faq__items">
-        <details open><summary>¿Qué incluye mi cuota de Socio ACA?</summary><p>Auxilio Mecánico 24/7, beneficios en nuestra Red de Estaciones, Red Hotelera, descuentos en comercios y otros servicios.</p></details>
-        <details><summary>¿Puedo aprovechar los beneficios aunque no esté viajando?</summary><p>Sí. Podés aprovechar los descuentos en combustibles, supermercados, restaurantes y otros comercios adheridos en tu día a día, según las condiciones vigentes.</p></details>
-        <details><summary>¿Tengo cobertura si viajo en otro vehículo?</summary><p>Si viajás en otro vehículo, consultá el alcance de la asistencia según tu categoría de Socio al <a href="tel:08007772894">0800-777-2894</a>.</p></details>
-        <details><summary>¿Los descuentos se acumulan con promociones bancarias?</summary><p>Los descuentos en Combustibles y Lubricantes de la Red de Estaciones ACA son acumulables con promociones bancarias, según los topes y condiciones vigentes.</p></details>
-        <details><summary>¿Cómo hago para asociarme?</summary><p>Seleccioná si te movés en auto o moto, completá tus datos online y confirmá tu alta.</p></details>
+        <details open>
+          <summary>¿Qué es el Automóvil Club Argentino (ACA) y qué incluye la cuota de socio?</summary>
+          <p>El Automóvil Club Argentino es el Club de asistencia vehicular, auxilio mecánico y hotelería con mayor cobertura de la Argentina.</p>
+          <p>La cuota de socio incluye servicio de grúa y auxilio mecánico 24/7 en todo el país, descuentos en combustibles en la Red de Estaciones adheridas (YPF), acceso a la Red Hotelera y paradores propios, beneficios en comercios (Bonda), gimnasios, alquiler de autos y descuentos en trámites como el Permiso Internacional de Conducir.</p>
+        </details>
+        <details>
+          <summary>¿Por qué asociarme al ACA si ya tengo seguro con auxilio mecánico?</summary>
+          <p>El auxilio mecánico del ACA no reemplaza a tu seguro, lo complementa y supera sus límites habituales.</p>
+          <p>Mientras muchas pólizas restringen la cantidad de traslados o cubren únicamente a un vehículo específico, el ACA cuenta con más de 600 unidades de auxilio propias a nivel nacional, ofrece los menores tiempos de espera del país y cubre a la persona socia, viaje en su auto o en el de terceros.</p>
+        </details>
+        <details>
+          <summary>¿Tengo cobertura de auxilio mecánico del ACA si viajo en otro vehículo o si manejo moto?</summary>
+          <p>Sí. A diferencia de los servicios ligados a una patente, la cobertura del ACA acompaña a la persona socia: podés solicitar auxilio mecánico o remolque estés manejando tu vehículo o viajando como acompañante en otro auto.</p>
+          <p>Además, existen categorías específicas como Socio Moto y alternativas pensadas para quienes priorizan la movilidad, los viajes y los beneficios diarios sin tener auto propio.</p>
+        </details>
+        <details>
+          <summary>¿Conviene asociarse al ACA si no viajo seguido? ¿Los descuentos se acumulan con promociones bancarias?</summary>
+          <p>Sí, porque la cuota puede compensarse con consumos cotidianos sin necesidad de salir a la ruta.</p>
+          <p>Los socios acceden a un 5% de descuento en combustibles en la Red de Estaciones (acumulable con promociones bancarias), ahorros en lubricantes y tiendas, descuentos en supermercados y gastronomía a través de Bonda, y descuento en SportClub y alquiler de autos con MyKeego, Avis y Hertz.</p>
+        </details>
+        <details>
+          <summary>¿Cómo hago para asociarme al ACA y desde cuándo puedo usar los servicios?</summary>
+          <p>Podés asociarte de forma 100% online, seleccionando si te movés en auto o moto, completá tus datos online y confirmá tu alta.</p>
+          <p>Una vez dada el alta, gestionás tu credencial digital, el seguro de tu vehículo y el pedido de auxilio directamente desde la App ACA Móvil, con acceso a la red de beneficios y cobertura en todo el país.</p>
+        </details>
       </div>
     </section>
 
@@ -290,6 +314,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript">Para elegir tu experiencia y continuar, habilitá JavaScript en tu navegador.</p></noscript>
-  <script src="./js/app.js?v=recorridos-1" defer></script>
+  <script src="./js/app.js?v=faq-flechas-1" defer></script>
 </body>
 </html>

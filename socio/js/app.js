@@ -435,12 +435,26 @@ document.querySelectorAll("[data-review]").forEach(control => {
   });
 });
 
-document.querySelectorAll(".faq__items details").forEach(function (detail) {
-  detail.addEventListener("toggle", function () {
+const faqItems = document.querySelector(".faq__items");
+const questions = faqItems.querySelectorAll("details");
+questions.forEach(detail => {
+  detail.addEventListener("toggle", async () => {
     if (!detail.open) return;
-    document.querySelectorAll(".faq__items details").forEach(function (other) {
+    const initialScroll = window.scrollY;
+    questions.forEach(other => {
       if (other !== detail) other.open = false;
     });
+
+    // Al cerrar una respuesta larga puede quedar la siguiente fuera de pantalla.
+    // Esperar el tamaño final y respetar el desplazamiento manual del visitante.
+    if (!detail.getClientRects().length) return;
+    const animations = faqItems.getAnimations?.({subtree: true}) || [];
+    if (animations.length) await Promise.allSettled(animations.map(a => a.finished));
+    if (!detail.open || window.scrollY !== initialScroll) return;
+    const box = detail.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) {
+      detail.scrollIntoView({ block: box.height > window.innerHeight ? "start" : "nearest", behavior: behavior() });
+    }
   });
 });
 

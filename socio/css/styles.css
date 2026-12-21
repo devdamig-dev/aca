@@ -212,8 +212,8 @@ summary::-webkit-details-marker{display:none}
 /* Reseñas de Google */
 .reviews .section-heading{display:grid;gap:14px}
 .carousel-controls{display:flex;gap:24px;justify-content:center;align-items:center}
-.carousel-controls button{display:grid;place-content:center;border-radius:50%;width:48px;height:48px;color:white;background:var(--warm);font:28px/1 Arial,sans-serif;transition:transform .18s}
-.carousel-controls button:hover{transform:scale(1.08)}
+.carousel-controls button{display:grid;place-items:center;border-radius:50%;width:48px;height:48px;color:#111;background:var(--warm)}
+.carousel-controls svg{fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .reviews{padding-block:88px}
 body[data-profile="aventuras"] .reviews{color:white;background:linear-gradient(#0004,transparent 65%),#23222a url(../assets/v2/testimonials-mobile-bg.webp) center 39%/cover}
 .reviews h2{font-size:50px;line-height:1.08}
@@ -297,12 +297,13 @@ body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
 .faq__intro p{margin-top:24px;font-size:20px;max-width:350px}
 .faq__items{box-shadow:inset 0 1px #ccc}
 .faq__items details{border-bottom:1px solid #ccc}
-.faq__items summary{font-weight:700;min-height:71px;justify-content:space-between;gap:24px;padding:18px 4px 18px 0;cursor:pointer}
+.faq__items summary{font-weight:700;min-height:71px;justify-content:space-between;gap:24px;padding:18px 4px 18px 0;cursor:pointer;text-wrap:pretty}
 .faq__items summary::after,.alliance-card summary::after{flex:none;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(225deg)}
 .faq__items summary::after{content:""}
 .faq__items details[open] summary{color:var(--red)}
 .faq__items details[open] summary::after,.alliance-card[open] summary::after{transform:rotate(45deg)}
-.faq__items p{padding:0 24px 24px 0;line-height:24px}
+.faq__items p{padding:0 24px 12px 0;line-height:1.5;text-wrap:pretty}
+.faq__items p:last-child{padding-bottom:24px}
 .contact{color:white;background:linear-gradient(90deg,#0006,transparent 75%),#2a2621 url(../assets/v2/contact-bg.webp) center/cover;padding-block:120px}
 .contact__inner{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:var(--gutter);align-items:center}
 .contact__copy .eyebrow{color:var(--yellow)}
@@ -477,7 +478,7 @@ body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
   .stat-card strong{font-size:36px}
   .faq{grid-template-columns:1fr;gap:32px;padding-block:112px}
   .faq h2{font-size:clamp(35px,11.28vw,44px);line-height:1}
-  .faq__items summary{font-size:20px;min-height:71px;line-height:1.35;padding-block:19.5px}
+  .faq__items summary{font-size:clamp(18px,5.13vw,20px);gap:16px;line-height:1.35;padding-block:19.5px}
   .faq__items p{padding-right:0;font-size:16px}
   .contact{background-position:37% center}
   .contact__inner{grid-template-columns:minmax(0,1fr);gap:56px}
@@ -590,11 +591,11 @@ body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
 }
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .button:hover:not(:active){transform:translateY(-3px);box-shadow:0 8px 18px #0002}
+  .carousel-controls button:hover:not(:active){transform:translateY(-2px);box-shadow:0 4px 10px #0002}
   .profile-option:hover img,.benefit-card:hover img,.next-plan__photo:hover img{scale:1.045}
   .profile-option:hover .profile-option__content,.feature-card:hover,.assistance-card:hover,.stat-card:hover{transform:translateY(-4px)}
   .profile-option:hover .profile-option__content::after{transform:translateX(3px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .carousel-controls button:hover{transform:none}
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
 }
