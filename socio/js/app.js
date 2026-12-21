@@ -250,9 +250,6 @@ document.querySelector('[data-action="learn"]').addEventListener("click", () => 
   if (selectedProfile) navigateTo("profile-intro","profile-title");
   else navigateTo("selector","selector-title");
 });
-document.querySelectorAll("[data-pending]").forEach(button => {
-  button.addEventListener("click", () => showToast(button.dataset.pending));
-});
 
 // La entrega lleva la sección oculta. Solo la vista de revisión carga los ejemplos.
 const reviewList = document.getElementById("review-list");

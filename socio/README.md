@@ -51,10 +51,10 @@ Cuando el visitante elige un perfil y llega a la sección, la página solicita l
 2. Revisar los descuentos sin cortes, el desplazamiento de tarjetas, las flechas de reseñas en ambos sentidos, la última tarjeta completa, el texto expandible y las preguntas frecuentes.
 3. Alternar escritorio y móvil con un perfil elegido. Las tres alianzas deben mostrarse en escritorio y SportClub debe abrirse inicialmente en móvil.
 4. Probar valores vacíos, teléfono inválido y datos de prueba válidos. Confirmar que el formulario no transmite los datos ni dispara una conversión de alta real.
+5. Comprobar en los tres perfiles que «Bases y Condiciones» abre el [reglamento de Marketing y Medios](https://www.aca.org.ar/condiciones/marketing-y-medios/) en otra pestaña y conserva el recorrido elegido.
 
 ## Antes de publicar en ACA
 
 - Completar los importes de moto y auto. Validar promoción, topes, cobertura, respuestas de preguntas frecuentes y condiciones con ACA.
 - Mantener ocultas las reseñas hasta que ACA solicite su activación.
-- Incorporar el enlace definitivo a las bases de la campaña.
 - Integrar el destino real del formulario y validar altas. Incorporar el contenedor GTM aprobado y medir la conversión tras la confirmación del servidor.
