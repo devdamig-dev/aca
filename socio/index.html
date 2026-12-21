@@ -10,7 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v2/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v2/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./css/styles.css?v=hero-viewport-1">
+  <link rel="stylesheet" href="./css/styles.css?v=recorridos-1">
 </head>
 <body>
   <header class="hero" id="top">
@@ -107,17 +107,17 @@
         <article class="benefit-card">
           <img data-benefit-img="combustible" loading="lazy" alt="">
           <strong class="benefit-badge">Hasta $18.000 por mes</strong>
-          <div class="benefit-card__content"><h3>Combustible 5% OFF</h3><p>En nuestra Red de Estaciones. Acumulable con promociones bancarias.</p></div>
+          <div class="benefit-card__content"><h3 data-mobile="Combustible">Combustible 5% OFF</h3><p data-mobile="5% de descuento en Combustibles en nuestra Red de Estaciones, acumulable con promociones bancarias.">En nuestra Red de Estaciones. Acumulable con promociones bancarias.</p></div>
         </article>
         <article class="benefit-card">
           <img data-benefit-img="supermercados" loading="lazy" alt="">
           <strong class="benefit-badge">Tope mensual $15.000</strong>
-          <div class="benefit-card__content"><h3>Supermercados y Compras</h3><p>Accedé a 15% de descuento en más de 1.000 comercios.</p></div>
+          <div class="benefit-card__content"><h3>Supermercados y Compras</h3><p data-mobile="Con Bonda, nuestro Programa de Beneficios, accedé a 15% de descuento en comercios y compras habituales.">Accedé a 15% de descuento en más de 1.000 comercios.</p></div>
         </article>
         <article class="benefit-card">
           <img data-benefit-img="hoteles" loading="lazy" alt="">
           <strong class="benefit-badge">Sin tope</strong>
-          <div class="benefit-card__content"><h3>Red Hotelera 30% OFF</h3><p>En toda nuestra red, en todo el país.</p></div>
+          <div class="benefit-card__content"><h3 data-mobile="Viajes y Hoteles">Red Hotelera 30% OFF</h3><p data-mobile="30% de descuento en nuestra Red Hotelera para disfrutar de nuevos destinos.">En toda nuestra red, en todo el país.</p></div>
         </article>
         <article class="benefit-card">
           <img data-benefit-img="pic" loading="lazy" alt="">
@@ -130,9 +130,12 @@
           <div class="benefit-card__content"><h3>Salidas y Experiencias</h3><p>Gastronomía, entretenimiento y actividades para compartir.</p></div>
         </article>
         <article class="benefit-card">
-          <img data-benefit-img="boxes" loading="lazy" alt="">
+          <picture>
+            <source media="(max-width: 760px)" srcset="./assets/benefit-autonomia-auto.png">
+            <img data-benefit-img="boxes" loading="lazy" alt="">
+          </picture>
           <strong class="benefit-badge">Tope mensual $370.000</strong>
-          <div class="benefit-card__content"><h3>Lubricantes 10% OFF</h3><p>Acumulable con promociones bancarias, con tope mensual.</p></div>
+          <div class="benefit-card__content"><h3 data-mobile="Servicios del auto">Lubricantes 10% OFF</h3><p data-mobile="10% de descuento en Lubricantes y Tiendas de nuestra Red de Estaciones, acumulable con promociones bancarias.">Acumulable con promociones bancarias, con tope mensual.</p></div>
         </article>
       </div>
       <p class="savings-claim">Cuanto más aprovechás tus beneficios, más rinde tu cuota.</p>
@@ -146,13 +149,13 @@
           <p><b>25% OFF</b> en Avis.<br><b>30% OFF</b> en Hertz.<br><b>50% OFF</b> en MyKeego.</p>
         </details>
         <details class="alliance-card" open>
-          <summary><img src="./assets/v2/etia.png" alt="" loading="lazy" width="92" height="29">Etia- Movilidad eléctrica</summary>
+          <summary><img src="./assets/v2/etia.png" alt="" loading="lazy" width="92" height="29">Etia - Movilidad eléctrica</summary>
           <p><b>30% OFF</b> en Estaciones ACA adheridas.<br><b>10% OFF</b> en la red ETIA.<br><b>30% OFF</b> en cargadores para el hogar y <b>20% OFF</b> en su instalación.</p>
         </details>
       </div>
     </section>
 
-    <section class="reviews" id="reviews" aria-labelledby="review-title">
+    <section class="reviews" id="reviews" aria-labelledby="review-title" hidden>
       <div class="section-shell">
         <div class="section-heading">
           <p class="eyebrow">Experiencias reales</p>
@@ -287,6 +290,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript">Para elegir tu experiencia y continuar, habilitá JavaScript en tu navegador.</p></noscript>
-  <script src="./js/app.js?v=2345-1105" defer></script>
+  <script src="./js/app.js?v=recorridos-1" defer></script>
 </body>
 </html>

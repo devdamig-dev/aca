@@ -82,7 +82,7 @@ a{color:inherit}
   display:flex;
   align-items:flex-start;
   overflow-y:auto;
-  background:linear-gradient(transparent 66.47%,black 97.71%),#1b1a19 url(../assets/v2/hero.webp) center/cover;
+  background:#1b1a19;
 }
 /* El fondo sigue el alto visible. La tipografía usa el alto menor para no saltar al ocultarse la barra del navegador. */
 @supports(height:100dvh){
@@ -90,6 +90,7 @@ a{color:inherit}
 }
 .hero__light,.selector__light{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .hero__light{overflow:hidden}
+.hero__light::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 66.47%,black 97.71%),url(../assets/v2/hero.webp) center/cover}
 .hero__light i,.selector__light i{position:absolute;width:1217.4px;height:1189.4px;transform:translate(-50%,-50%) rotate(-177.3deg) scaleY(-1);background-repeat:no-repeat;background-size:100% 100%}
 .hero__light i:nth-child(1){top:112.8%;left:56px;background-image:url(../assets/v2/glow-red.webp)}
 .hero__light i:nth-child(2){top:113.74%;left:26px;background-image:url(../assets/v2/glow-red.webp)}
@@ -129,6 +130,7 @@ a{color:inherit}
   object-position:66% 50.65%;
 }
 .profile-option::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(1.45deg,#000e 1.36%,transparent 98.64%)}
+.profile-option[data-profile="respaldo"].is-selected::before{background:linear-gradient(1.45deg,#000e 1.36%,transparent 98.64%),url(../assets/v2/cta-respaldo.webp) center 36%/cover}
 .profile-option.is-selected::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid transparent;background:var(--rim) border-box;mask:linear-gradient(white 0 0) padding-box,linear-gradient(white 0 0);mask-composite:exclude}
 .profile-option__content{width:100%;padding:20px 46px 20px 12px;position:relative}
 .profile-option__content strong{display:block;font-size:clamp(20px,2.03vw,26px);font-weight:850;line-height:1.37;text-shadow:0 3px 3px #0004;margin-bottom:4px}
@@ -176,6 +178,9 @@ body[data-profile="aventuras"] .feature-track{gap:16px;margin-inline:calc(0px - 
 .discount-note strong{white-space:nowrap;font-size:27px}
 .next-plan__photo{position:relative;overflow:hidden;border-radius:12px;min-height:973px}
 .next-plan__photo img{position:absolute;width:100%;height:100%;object-fit:cover}
+@media(min-width:1101px){
+  body[data-profile="autonomia"] .next-plan__copy{padding-top:40px}
+}
 body[data-profile="autonomia"] .next-plan__photo{min-height:1044px}
 body[data-profile="autonomia"] .starting-options{margin-top:63px}
 
@@ -187,6 +192,7 @@ body[data-profile="autonomia"] .benefits__period{display:none}
 .benefit-grid{gap:16px}
 .benefit-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:229px;padding:64px 22px 20px;overflow:hidden;border-radius:13px;box-shadow:var(--shadow);color:#fff;background:#202020}
 .benefit-card img{position:absolute;top:-1px;left:-1px;z-index:-1;max-width:none;width:102%;height:103%;object-fit:cover}
+.benefit-card picture{display:contents}
 .benefit-badge{position:absolute;top:14px;right:0;max-width:97%;border-radius:30px 0 0 30px;padding:8px 16px;color:#111;background:var(--yellow);font-size:16px;line-height:1.35}
 .benefit-card__content{text-shadow:0 1px 4px #000b}
 .benefit-card h3{font-size:20px;line-height:1.35;text-transform:none;margin-bottom:4px;font-weight:800}
@@ -196,9 +202,11 @@ body[data-profile="autonomia"] .benefits__period{display:none}
 .alliance-card{background:var(--rule);border:1px solid transparent;border-radius:12px;padding:19px;min-height:238px}
 summary{display:flex;align-items:center;list-style:none}
 summary::-webkit-details-marker{display:none}
-.alliance-card summary{gap:18px;min-height:45px;font-size:20px;font-weight:800}
+.alliance-card summary{gap:16px;min-height:45px;font-size:20px;letter-spacing:-.015em;font-weight:800}
 .alliance-card img{object-fit:contain}
-.alliance-card p{margin-top:13px;font-size:20px;line-height:1.4}
+.alliance-card p{margin-top:12px;font-size:20px;line-height:1.5}
+.alliance-card:not(:first-child) summary{min-height:30px}
+.alliance-card:not(:first-child) p{margin-top:18px}
 .alliance-extra{display:none}
 
 /* Reseñas de Google */
@@ -206,10 +214,11 @@ summary::-webkit-details-marker{display:none}
 .carousel-controls{display:flex;gap:24px;justify-content:center;align-items:center}
 .carousel-controls button{display:grid;place-content:center;border-radius:50%;width:48px;height:48px;color:white;background:var(--warm);font:28px/1 Arial,sans-serif;transition:transform .18s}
 .carousel-controls button:hover{transform:scale(1.08)}
-.reviews{padding-block:89px}
-body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../assets/v2/testimonials-mobile-bg.webp) center 25%/cover}
+.reviews{padding-block:88px}
+body[data-profile="aventuras"] .reviews{color:white;background:linear-gradient(#0004,transparent 65%),#23222a url(../assets/v2/testimonials-mobile-bg.webp) center 39%/cover}
 .reviews h2{font-size:50px;line-height:1.08}
-.reviews .eyebrow{font-size:18px;color:var(--orange)}
+.reviews .eyebrow{font-size:18px;line-height:24px;color:#bd4904}
+body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
 .reviews .section-heading>p:last-child{max-width:660px;font-size:18px;line-height:26px;margin:auto}
 .reviews .carousel-controls{margin:22px auto 40px}
 .review-list{
@@ -244,6 +253,8 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
 .review-score{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
 .review-score span{color:#db8900;font:20px/1.4 Arial,sans-serif;letter-spacing:2px;white-space:nowrap}
 .review-original{font-size:14px;color:#444;text-underline-offset:3px}
+.review-score small{font-size:13px;color:#555}
+.review-initials{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#e4e4e4;font-weight:800;color:#444}
 .review-comment{margin:16px 0 4px;line-height:28px;white-space:pre-line}
 .review-comment:not(.expanded){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
 .review-more{align-self:flex-start;text-decoration:underline;font-size:16px;font-weight:700}
@@ -259,11 +270,11 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
 
 /* Auxilio e historia */
 .assistance{padding-block:120px}
-.assistance h2{max-width:886px;line-height:.99;margin-bottom:32px}
+.assistance h2{max-width:886px;line-height:.9822;margin-bottom:32px}
 .assistance-steps{gap:24px;margin-top:32px}
-.assistance-card{display:flex;gap:16px;align-items:flex-start;padding:16px;min-height:160px;border-radius:16px;box-shadow:0 1px 7px #0002}
-.assistance-card h3{font-size:18px;line-height:24px;margin-bottom:8px}
-.assistance-card p{line-height:24px}
+.assistance-card{display:flex;gap:16px;align-items:flex-start;padding:24px 16px;min-height:160px;border-radius:16px;box-shadow:0 1px 7px #0002}
+.assistance-card h3{font-size:18px;line-height:25px;margin-bottom:12px}
+.assistance-card p{font-size:17px;letter-spacing:-.015em}
 .assistance-card a{text-decoration:none;white-space:nowrap}
 .assistance-card a:hover{text-decoration:underline}
 .symbol{width:48px;height:48px;flex:none;display:grid;place-items:center;background:var(--warm);border-radius:12px}
@@ -284,12 +295,13 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
 .faq{padding-block:112px 100px;display:grid;grid-template-columns:437fr 651fr;gap:min(6.25vw,80px)}
 .faq h2{font-size:46px;line-height:.96;max-width:360px}
 .faq__intro p{margin-top:24px;font-size:20px;max-width:350px}
+.faq__items{box-shadow:inset 0 1px #ccc}
 .faq__items details{border-bottom:1px solid #ccc}
 .faq__items summary{font-weight:700;min-height:71px;justify-content:space-between;gap:24px;padding:18px 4px 18px 0;cursor:pointer}
-.faq__items summary::after,.alliance-card summary::after{flex:none;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.faq__items summary::after,.alliance-card summary::after{flex:none;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(225deg)}
 .faq__items summary::after{content:""}
 .faq__items details[open] summary{color:var(--red)}
-.faq__items details[open] summary::after,.alliance-card[open] summary::after{transform:rotate(225deg)}
+.faq__items details[open] summary::after,.alliance-card[open] summary::after{transform:rotate(45deg)}
 .faq__items p{padding:0 24px 24px 0;line-height:24px}
 .contact{color:white;background:linear-gradient(90deg,#0006,transparent 75%),#2a2621 url(../assets/v2/contact-bg.webp) center/cover;padding-block:120px}
 .contact__inner{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:var(--gutter);align-items:center}
@@ -307,6 +319,16 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
 .contact-form button{margin-top:16px}
 .form-status{color:#a40028;font-size:16px;line-height:1.4}
 .form-status:empty{display:none}
+@media(min-width:1101px){
+  .contact__inner{grid-template-columns:1fr 1fr;gap:72px}
+  .contact__copy{align-self:start}
+  .contact h2{max-width:512px}
+  .contact-points li{max-width:526px}
+  .contact-form{margin-right:calc(-1 * var(--gutter));padding-inline:var(--gutter) 24px}
+}
+@media(min-width:1101px) and (max-width:1280px){
+  .contact-form{border-radius:24px 0 0 24px}
+}
 .footer{background:radial-gradient(ellipse 35% 115% at 100% 104%,#f37805,transparent 98%),var(--yellow);color:#000}
 .footer__inner{width:min(1280px,100%);margin:auto;min-height:269px;display:flex;justify-content:space-between;padding:36px 24px}
 .footer nav{align-self:flex-end;display:grid;justify-items:end;gap:4px;font-size:14px;font-weight:500}
@@ -393,32 +415,46 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   .profile-option__content>span{font-size:18px}
   .profile-option__content::after{width:26px;height:26px;background-size:contain;bottom:38px;right:7px}
   .profile-intro h2,.next-plan h2{font-size:clamp(32px,10.77vw,46px)}
-  .profile-intro h2{font-size:clamp(31px,10vw,44px);line-height:1.35;text-wrap:balance}
+  .profile-intro .section-heading h2{font-size:clamp(31px,10vw,44px);line-height:1.36;text-wrap:balance}
   body[data-profile="aventuras"] .profile-intro h2{font-size:clamp(25px,9.15vw,44px);overflow-wrap:anywhere}
   .profile-intro .section-heading>p:last-child,.next-plan__lead,.history__copy>p:last-child{font-size:clamp(20px,6.15vw,24px)}
-  .feature-track,.benefit-grid,body[data-profile="aventuras"] .feature-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;gap:10px;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px var(--gutter) 8px;margin:-4px calc(-1 * var(--gutter)) -8px;scroll-padding-inline:var(--gutter)}
+  .feature-track,.benefit-grid,body[data-profile="aventuras"] .feature-track{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;gap:10px;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px var(--gutter) 8px;margin:-4px calc(-1 * var(--gutter)) -8px;scroll-padding-inline:var(--gutter)}
   .feature-card,.benefit-card{flex:0 0 100%;scroll-snap-align:start}
-  .feature-card h3,.benefit-card h3{font-size:20px}
-  .feature-card p,.assistance-card p{font-size:18px;line-height:25px}
+  .feature-card,body:not([data-profile="autonomia"]) .feature-card{min-height:246px}
+  .feature-card__body{padding-bottom:22px}
+  .feature-card h3{font-size:clamp(16px,4.32vw,18px);line-height:23px;margin-bottom:12px}
+  .benefit-card h3{font-size:20px}
+  .feature-card p{font-size:18px;line-height:25px}
+  .assistance-card p{font-size:17px;line-height:25px}
   .next-plan{grid-template-columns:minmax(0,1fr);gap:56px;padding-block:32px}
-  .join-steps li{font-size:20px;gap:18px}
-  .starting-options,body[data-profile="autonomia"] .starting-options{margin-top:32px}
+  .join-steps{margin:24px 0}
+  .join-steps li{font-size:20px;line-height:1.35;gap:clamp(16px,7.44vw,29px)}
+  .starting-options,body[data-profile="autonomia"] .starting-options{margin-top:24px}
   .starting-option,.discount-note{font-size:clamp(16px,4.8vw,20px);padding:14px 18px}
-  .discount-note{order:1;flex-direction:column;align-items:flex-start;gap:4px;box-shadow:none;min-width:100%}
+  .discount-note{order:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;min-height:109px;min-width:min(348px,100%);font-size:clamp(16px,4.62vw,18px)}
   .discount-note strong{font-size:20px}
   .next-plan__photo,body[data-profile="autonomia"] .next-plan__photo{min-height:0;aspect-ratio:358/655;max-height:760px}
-  .benefits h2{line-height:1.1;text-wrap:balance}
+  .benefits h2{line-height:1.375;text-wrap:balance}
+  .benefits .eyebrow{line-height:24px}
+  .benefits .section-heading>p:last-child{line-height:1.35}
   body[data-profile="autonomia"] .benefits__period{display:inline}
-  .benefits .section-heading{margin-bottom:32px}
+  .benefits .section-heading{margin-bottom:53px}
+  .benefit-grid{gap:30px}
+  .benefit-badge{right:8px;border-radius:30px;font-weight:600}
+  .benefit-card__content p{line-height:1.4}
   .savings-claim{display:none}
-  .alliance-grid{grid-template-columns:1fr;gap:12px}
-  .alliance-card{min-height:0;padding:16px}
+  .alliance-grid{grid-template-columns:1fr;gap:16px}
+  .alliance-card{min-height:0;padding:19px}
   .alliance-card:nth-child(2){order:1}
-  .alliance-card summary{cursor:pointer;gap:12px}
+  .alliance-card summary{cursor:pointer;gap:8px;font-size:clamp(16px,4.6vw,20px)}
+  .alliance-card:nth-child(3) summary{font-size:clamp(16px,4.36vw,20px);min-height:29px}
+  .alliance-card p{line-height:30px}
   .alliance-card summary::after{content:"";margin-left:auto;margin-right:3px}
   .alliance-card img{max-width:30%}
   .alliance-extra{display:inline}
-  .reviews,body[data-profile="aventuras"] .reviews{padding-block:56px;color:#111;background:white}
+  .reviews{padding-block:56px}
+  body[data-profile="aventuras"] .reviews{background-position:center}
+  .reviews .section-heading{gap:10px}
   .reviews .eyebrow{font-size:16px}
   .reviews h2{font-size:clamp(28px,8.72vw,38px);line-height:1.06;max-width:350px}
   .reviews .section-heading>p:last-child{font-size:16px;line-height:24px}
@@ -428,23 +464,27 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   .review-comment{font-size:16px;line-height:24px}
   .reviews .button{margin-top:40px;padding-inline:24px}
   .assistance{padding-block:56px}
-  .assistance h2{line-height:1.08}
+  .assistance h2{line-height:1.075}
+  .assistance .section-heading>p:last-child{font-size:clamp(20px,6.15vw,24px)}
   .assistance-steps{grid-template-columns:1fr;gap:24px}
   .assistance-card{padding:24px 16px;gap:16px}
   .assistance-card .symbol{width:48px;height:48px}
   .assistance-card h3{font-size:18px}
-  .history{background-image:linear-gradient(#0004,#0003),var(--history-image);background-position:58% center}
+  .history{padding-block:76px;background-image:linear-gradient(#0006,#0003),var(--history-image);background-position:64% center}
   .history h2{line-height:1.1}
   .stats-grid{grid-template-columns:1fr}
   .stat-card{padding:24px}
   .stat-card strong{font-size:36px}
-  .faq{grid-template-columns:1fr;gap:56px;padding-block:112px}
-  .faq h2{font-size:clamp(35px,11.28vw,44px)}
-  .faq__items summary{font-size:20px;min-height:94px;line-height:1.35}
+  .faq{grid-template-columns:1fr;gap:32px;padding-block:112px}
+  .faq h2{font-size:clamp(35px,11.28vw,44px);line-height:1}
+  .faq__items summary{font-size:20px;min-height:71px;line-height:1.35;padding-block:19.5px}
+  .faq__items p{padding-right:0;font-size:16px}
+  .contact{background-position:37% center}
   .contact__inner{grid-template-columns:minmax(0,1fr);gap:56px}
   .contact h2{font-size:var(--title)}
   .contact-points li{font-size:20px}
-  .contact-form{padding:56px 24px;gap:32px}
+  .contact-points li:nth-child(2){order:1}
+  .contact-form{padding:56px 16px;gap:32px;min-height:742px}
   .form-row{grid-template-columns:1fr;gap:32px}
   .contact-form h3{font-size:26px}
   .contact-form label{font-size:22px}
@@ -485,6 +525,74 @@ body[data-profile="aventuras"] .reviews{color:white;background:#23222a url(../as
   .hero__content{padding-block:8px;gap:4px}
   .hero h1 span{display:inline}
   .hero__content .aca-mark{bottom:8px}
+}
+.mobile-pager{display:none}
+@media(max-width:760px){
+  .mobile-pager{display:flex;justify-content:center;align-items:flex-start;height:0;position:relative;top:9px}
+  .mobile-pager button{width:32px;height:32px;display:grid;place-items:center;border-radius:16px}
+  .mobile-pager button::before{content:"";width:7px;height:7px;border-radius:8px;background:#adadad}
+  .mobile-pager button[aria-current]::before{width:24px;background:var(--warm)}
+}
+
+/* La foto se mueve dentro de su recorte. El texto y los botones mantienen su espacio. */
+@keyframes hero-pan{from{transform:scale(1.055)}to{transform:scale(1)}}
+@keyframes enter-line{
+  from{clip-path:inset(0 0 100%);translate:0 .36em}
+  to{clip-path:inset(-.18em);translate:0 0}
+}
+@keyframes appear{
+  from{opacity:0;translate:0 18px}
+  to{opacity:1;translate:0 0}
+}
+@keyframes icon-in{
+  from{opacity:0;scale:.8}
+  to{opacity:1;scale:1}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  :root{--ease-out:cubic-bezier(.2,.75,.24,1)}
+  .hero__light::before{transform-origin:65% 49%;animation:hero-pan 1.8s var(--ease-out) backwards}
+  .hero h1 span{animation:enter-line .58s var(--ease-out) backwards}
+  .hero h1 span:nth-child(2){animation-delay:75ms}
+  .hero h1 span:nth-child(3){animation-delay:150ms}
+  .hero__brand,.hero__lead,.hero__promise,.hero__actions{animation:appear .5s var(--ease-out) backwards}
+  .hero__lead{animation-delay:190ms}
+  .hero__promise{animation-delay:250ms}
+  .hero__actions{animation-delay:310ms}
+  .hero .aca-mark{animation:icon-in .45s var(--ease-out) .38s backwards}
+  .will-enter:not(:focus-within){opacity:0}
+  .entered{animation:appear .55s var(--ease-out) var(--delay,0s) backwards}
+  .feature-card.entered .feature-card__icon,.stat-card.entered strong{
+    animation:icon-in .45s var(--ease-out) calc(.12s + var(--delay,0s)) backwards;
+  }
+  .feature-card__icon{transform-origin:left center}
+  .stat-card strong{transform-origin:left center}
+  .join-steps li:nth-child(2){--delay:65ms}
+  .join-steps li:nth-child(3){--delay:130ms}
+  .button,.carousel-controls button{transition:transform .2s var(--ease-out),box-shadow .2s}
+  .button:active,.carousel-controls button:active{transform:scale(.97)}
+  .profile-option img,.benefit-card img,.next-plan__photo img{transition:scale .65s var(--ease-out)}
+  .profile-option[data-profile="respaldo"] img{transform-origin:75% 75%}
+  .profile-option__content,.assistance-card,.feature-card,.stat-card{transition:transform .3s var(--ease-out)}
+  .profile-option__content::after,.faq__items summary::after,.alliance-card summary::after{transition:transform .28s var(--ease-out)}
+  .mobile-pager button::before{transition:width .25s var(--ease-out),background-color .25s}
+  .contact-form input{transition:border-color .18s,box-shadow .18s}
+  details[open]>p{animation:appear .28s var(--ease-out)}
+  @supports (interpolate-size:allow-keywords){
+    details{interpolate-size:allow-keywords}
+    details::details-content{block-size:0;overflow:clip;transition:block-size .28s var(--ease-out),content-visibility .28s allow-discrete}
+    details[open]::details-content{block-size:auto}
+  }
+}
+@media screen and (min-width:761px) and (prefers-reduced-motion:no-preference){
+  :is(.profile-option,.feature-card,.benefit-card,.alliance-card,.assistance-card):nth-child(3n+2),.stat-card:nth-child(2){--delay:75ms}
+  :is(.profile-option,.feature-card,.benefit-card,.alliance-card,.assistance-card):nth-child(3n),.stat-card:nth-child(3){--delay:150ms}
+  .stat-card:nth-child(4){--delay:225ms}
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .button:hover:not(:active){transform:translateY(-3px);box-shadow:0 8px 18px #0002}
+  .profile-option:hover img,.benefit-card:hover img,.next-plan__photo:hover img{scale:1.045}
+  .profile-option:hover .profile-option__content,.feature-card:hover,.assistance-card:hover,.stat-card:hover{transform:translateY(-4px)}
+  .profile-option:hover .profile-option__content::after{transform:translateX(3px)}
 }
 @media(prefers-reduced-motion:reduce){
   .carousel-controls button:hover{transform:none}
