@@ -35,21 +35,29 @@ const PROFILE_DATA = {
 };
 let selectedProfile = null;
 let formStarted = false;
-let toastTimer = null;
+const landing = document.documentElement.dataset.landing;
+
+// Integración opcional de Sistemas. El HTML es la fuente inicial de todos los valores.
+// Una actualización externa reemplaza texto, nunca HTML ni atributos de navegación.
+window.ACASocios = Object.freeze({
+  actualizar(valores) {
+    if (!valores || typeof valores !== "object") return;
+    document.querySelectorAll("[data-aca]").forEach(node => {
+      const key = node.dataset.aca;
+      if (!Object.prototype.hasOwnProperty.call(valores, key)) return;
+      const value = valores[key];
+      if (typeof value !== "string") return;
+      const text = value.trim();
+      if (text || key.startsWith("cuota-") || key.startsWith("promo-2-")) {
+        node.textContent = text;
+      }
+    });
+  }
+});
 
 function trackEvent(name, payload) {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(Object.assign({ event: name }, payload || {}));
-}
-
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("is-visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(function () {
-    toast.classList.remove("is-visible");
-  }, 3200);
+  window.dataLayer.push(Object.assign({ event: name, landing }, payload || {}));
 }
 
 function renderProfile(profileId) {
@@ -87,17 +95,15 @@ function renderProfile(profileId) {
   document.getElementById("history").style.setProperty("--history-image",
     'url("' + new URL("./assets/v2/history-" + profileId + ".webp", document.baseURI).href + '")');
   document.getElementById("form-profile").value = profileId;
-  document.getElementById("form-status").textContent = "";
   document.getElementById("protected-content").hidden = false;
   document.getElementById("footer").hidden = false;
   document.getElementById("selector-status").textContent = "Seleccionaste: " + profile.label;
 
   track.scrollLeft = 0;
   document.getElementById("benefit-grid").scrollLeft = 0;
-  document.getElementById("review-list").scrollLeft = 0;
   updateBenefitText();
   watchProfile();
-  refreshReviews();
+  document.dispatchEvent(new Event("aca:perfil"));
   trackEvent("aca_profile_selected", { profile: profileId, profile_label: profile.label });
 }
 
@@ -115,10 +121,6 @@ const alliances = Array.from(document.querySelectorAll(".alliance-card"));
 const benefitGrid = document.getElementById("benefit-grid");
 const permitCard = benefitGrid.querySelector('[data-benefit-img="pic"]').closest("article");
 const outingsCard = benefitGrid.querySelector('[data-benefit-img="salidas"]').closest("article");
-const benefitCopy = Array.from(benefitGrid.querySelectorAll("[data-mobile]"), el => ({
-  el, desktop: el.textContent, mobile: el.dataset.mobile
-}));
-
 function updateBenefitText() {
   outingsCard.querySelector("p").textContent = selectedProfile === "autonomia" || small.matches
     ? "Disfrutá beneficios en gastronomía, entretenimiento y actividades para compartir."
@@ -132,9 +134,6 @@ function updateBenefitText() {
   }
 }
 function updateLayout() {
-  benefitCopy.forEach(({el, desktop, mobile}) => {
-    el.textContent = small.matches ? mobile : desktop;
-  });
   benefitGrid.insertBefore(permitCard, small.matches ? null : outingsCard);
   alliances.forEach((item, index) => {
     item.open = !small.matches || index === 0;
@@ -236,200 +235,17 @@ document.querySelectorAll(".profile-option").forEach(button => {
   });
 });
 
-function goToJoin() {
-  if (!selectedProfile) {
-    navigateTo("selector", "selector-title");
-    showToast("Elegí una forma de moverte para continuar.");
-    return;
-  }
-  navigateTo("contact", "contact");
-  trackEvent("aca_join_cta_click", {profile:selectedProfile});
-}
-document.querySelectorAll('[data-action="join"]').forEach(button => button.addEventListener("click", goToJoin));
+document.querySelectorAll('[data-action="join"]').forEach(link => {
+  link.addEventListener("click", () => {
+    trackEvent("aca_join_cta_click", {
+      profile: selectedProfile,
+      section: link.closest("section,header")?.id
+    });
+  });
+});
 document.querySelector('[data-action="learn"]').addEventListener("click", () => {
   if (selectedProfile) navigateTo("profile-intro","profile-title");
   else navigateTo("selector","selector-title");
-});
-
-// La entrega lleva la sección oculta. Solo la vista de revisión carga los ejemplos.
-const reviewList = document.getElementById("review-list");
-const reviewSection = document.getElementById("reviews");
-const reviewControls = reviewSection.querySelector(".carousel-controls");
-
-function reviewUrl(value, allowedHosts) {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:" || url.username || url.password) return null;
-    if (allowedHosts && !allowedHosts.some(host =>
-      url.hostname === host || url.hostname.endsWith("." + host)
-    )) return null;
-    return url.href;
-  } catch {
-    return null;
-  }
-}
-
-const mapsUrl = value => reviewUrl(value, ["google.com", "maps.app.goo.gl", "maps.google.com.ar"]);
-
-function buildReview(review, index) {
-  const original = mapsUrl(review?.googleMapsUri);
-  const author = review?.authorAttribution;
-  const stars = review?.rating;
-  if (!original || !author?.displayName || !Number.isInteger(stars) || stars < 1 || stars > 5) return null;
-
-  return reviewCard({
-    name: author.displayName, stars, original,
-    body: review.originalText || review.text,
-    date: review.relativePublishTimeDescription,
-    profile: mapsUrl(author.uri),
-    photo: reviewUrl(author.photoUri, ["googleusercontent.com", "gstatic.com"])
-  }, index);
-}
-
-function reviewCard({name, stars, body, date, original, profile, photo}, index) {
-  const card = document.getElementById("review-template").content.firstElementChild.cloneNode(true);
-  const score = card.querySelector(".review-score span");
-  score.textContent = "★".repeat(stars) + "☆".repeat(5 - stars);
-  score.setAttribute("aria-label", stars + " de 5 estrellas");
-  const source = card.querySelector(".review-original");
-  if (original) {
-    source.href = original;
-  } else {
-    const sample = document.createElement("small");
-    sample.textContent = "Ejemplo";
-    source.replaceWith(sample);
-    const initials = document.createElement("span");
-    initials.className = "review-initials";
-    initials.setAttribute("aria-hidden", "true");
-    initials.textContent = name.split(" ").map(part => part[0]).join("");
-    card.querySelector(".review-author").prepend(initials);
-  }
-
-  const label = card.querySelector(".review-name");
-  label.textContent = name;
-  if (profile) label.href = profile;
-  if (photo) {
-    const avatar = card.querySelector("img");
-    avatar.addEventListener("error", () => { avatar.hidden = true; }, { once: true });
-    avatar.src = photo;
-    avatar.hidden = false;
-  }
-  card.querySelector(".review-author small").textContent = date || "";
-
-  const comment = card.querySelector(".review-comment");
-  comment.textContent = body?.text || "";
-  if (body?.languageCode) comment.lang = body.languageCode;
-  comment.id = "review-" + index;
-  const toggle = card.querySelector(".review-more");
-  toggle.setAttribute("aria-controls", comment.id);
-  toggle.addEventListener("click", () => {
-    const expanded = comment.classList.toggle("expanded");
-    toggle.setAttribute("aria-expanded", String(expanded));
-    toggle.textContent = expanded ? "Leer menos" : "Leer más";
-  });
-  return card;
-}
-
-function showReviews(place) {
-  if (place?.id !== "ChIJc8-0_WG1vJURlPXyIQVjZdw") return;
-  const link = mapsUrl(place.googleMapsLinks?.reviewsUri);
-  if (link) document.getElementById("all-reviews").href = link;
-  if (!Array.isArray(place.reviews)) return;
-  const cards = place.reviews.map(buildReview).filter(Boolean);
-  if (!cards.length) return;
-
-  const providers = document.getElementById("review-providers");
-  for (const source of place.attributions || []) {
-    if (!source?.provider) continue;
-    const uri = reviewUrl(source.providerUri);
-    const credit = document.createElement(uri ? "a" : "span");
-    credit.textContent = source.provider;
-    if (uri) {
-      credit.href = uri;
-      credit.target = "_blank";
-      credit.rel = "noopener noreferrer";
-    }
-    if (providers.childElementCount) providers.append(", ");
-    providers.append(credit);
-  }
-  providers.hidden = !providers.childElementCount;
-  document.getElementById("review-source").hidden = false;
-  renderReviews(cards);
-}
-
-function renderReviews(cards) {
-  reviewList.replaceChildren(...cards);
-  reviewList.style.setProperty("--review-count", cards.length);
-  reviewList.hidden = false;
-  refreshReviews();
-}
-
-async function loadReviews() {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5500);
-  try {
-    const response = await fetch("./api/google-reviews.php", {
-      headers: { Accept: "application/json" },
-      credentials: "omit",
-      cache: "no-store",
-      signal: controller.signal
-    });
-    if (response.ok && response.headers.get("content-type")?.includes("application/json")) {
-      showReviews(await response.json());
-    }
-  } catch {
-    // El enlace directo sigue disponible sin inventar reseñas ni reintentar consultas facturables.
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-// El servidor de ACA nunca debe importar datos de muestra ni consultar Google
-// mientras la sección tenga el atributo hidden.
-if (location.hostname === "devdamig-dev.github.io" && location.pathname.startsWith("/aca/socio/")) {
-  import("./reviews-preview.js?v=1").then(({examples}) => {
-    reviewSection.querySelector(".eyebrow").textContent = "Reseñas de ejemplo";
-    reviewSection.querySelector(".section-heading p:last-child").textContent =
-      "La mejor forma de conocer lo que significa ser Socio ACA es escuchar a quienes ya cuentan con nuestros servicios y beneficios.";
-    reviewControls.setAttribute("aria-label", "Navegar por los ejemplos");
-    reviewList.setAttribute("aria-label", "Comentarios de ejemplo");
-    reviewSection.hidden = false;
-    renderReviews(examples.map(reviewCard));
-  }).catch(() => { reviewSection.hidden = true; });
-} else if (!reviewSection.hidden && /^https?:$/.test(location.protocol) && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    if (!selectedProfile || !entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    loadReviews();
-  });
-  observer.observe(reviewSection);
-}
-
-function refreshReviews() {
-  if (!reviewList.clientWidth) return;
-  reviewControls.hidden = reviewList.scrollWidth <= reviewList.clientWidth + 1;
-  reviewList.tabIndex = reviewControls.hidden ? -1 : 0;
-  reviewList.querySelectorAll(".review-comment").forEach(comment => {
-    if (!comment.clientHeight || comment.classList.contains("expanded")) return;
-    comment.nextElementSibling.hidden = comment.scrollHeight <= comment.clientHeight + 1;
-  });
-}
-if ("ResizeObserver" in window) new ResizeObserver(refreshReviews).observe(reviewList);
-else window.addEventListener("resize", refreshReviews);
-document.fonts.ready.then(refreshReviews);
-document.querySelectorAll("[data-review]").forEach(control => {
-  control.addEventListener("click", () => {
-    const { children, scrollWidth, clientWidth, scrollLeft } = reviewList;
-    if (children.length < 2 || scrollWidth <= clientWidth) return;
-
-    // Usar la separación real entre tarjetas para evitar acumular redondeos al navegar.
-    const step = children[1].getBoundingClientRect().left - children[0].getBoundingClientRect().left;
-    const positions = Math.round((scrollWidth - clientWidth) / step) + 1;
-    const current = Math.round(scrollLeft / step);
-    const next = (current + Number(control.dataset.review) + positions) % positions;
-    reviewList.scrollTo({ left: next * step, behavior: behavior() });
-  });
 });
 
 const faqItems = document.querySelector(".faq__items");
@@ -462,26 +278,94 @@ document.getElementById("join-form").addEventListener("focusin", function () {
   }
 });
 
-document.getElementById("join-form").addEventListener("submit", function (event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!selectedProfile) {
-    goToJoin();
-    return;
+const form = document.getElementById("join-form");
+const statusMessage = document.getElementById("form-status");
+const fields = form.elements;
+let submitting = false;
+
+// Sin receptor configurado, en ACA se ofrece un canal real antes de pedir datos.
+const contactFallback = document.querySelector(".contact-unavailable");
+if (contactFallback && !form.getAttribute("action")?.trim()) {
+  form.hidden = true;
+  contactFallback.hidden = false;
+}
+
+form.addEventListener("input", event => {
+  event.target.setCustomValidity?.("");
+  if (event.target === fields.codigo_area) fields.telefono.setCustomValidity("");
+  if (!submitting) statusMessage.textContent = "";
+});
+
+function validateContact() {
+  for (const input of [fields.nombre, fields.apellido, fields.codigo_area, fields.telefono, fields.email]) {
+    input.value = input.value.trim();
+    input.setCustomValidity("");
   }
-  form.elements.nombre.value = form.elements.nombre.value.trim();
-  form.elements.apellido.value = form.elements.apellido.value.trim();
-  form.elements.telefono.value = form.elements.telefono.value.trim();
-  form.elements.email.value = form.elements.email.value.trim();
-  const email = form.elements.email.value;
-  const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
-  if (!form.checkValidity() || form.elements.nombre.value.length < 2 || form.elements.apellido.value.length < 2 || form.elements.telefono.value.replace(/\D/g, "").length < 8 || !emailPattern.test(email)) {
-    document.getElementById("form-status").textContent = "Revisá que el nombre, apellido, teléfono y email sean válidos.";
+  for (const input of [fields.nombre, fields.apellido]) {
+    if (input.value.length < 2) input.setCustomValidity("Completá este campo con al menos dos caracteres.");
+  }
+  const local = fields.telefono.value.replace(/[\s-]/g, "");
+  if (!/^[1-9]\d{1,3}$/.test(fields.codigo_area.value)) {
+    fields.codigo_area.setCustomValidity("Ingresá el código de área sin el 0.");
+  } else if (!/^\d{6,8}$/.test(local) || local.length + fields.codigo_area.value.length !== 10) {
+    fields.telefono.setCustomValidity("El código y el teléfono deben sumar 10 dígitos, sin el 0 ni el 15.");
+  }
+  if (fields.email.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(fields.email.value)) {
+    fields.email.setCustomValidity("Ingresá un email válido.");
+  }
+  fields.privacidad.setCustomValidity(fields.privacidad.checked ? "" : "Aceptá la política de privacidad para solicitar el contacto.");
+  if (!form.checkValidity()) {
+    statusMessage.textContent = form.querySelector(":invalid:not(fieldset)")?.validationMessage || "Revisá los campos indicados.";
     form.reportValidity();
+    return false;
+  }
+  return true;
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (submitting || !selectedProfile || !validateContact()) return;
+  const destination = form.getAttribute("action")?.trim();
+  if (!destination) {
+    if (location.hostname === "devdamig-dev.github.io" || ["localhost", "127.0.0.1"].includes(location.hostname)) {
+      trackEvent("aca_form_submit_preview", { profile: selectedProfile });
+      statusMessage.textContent = "Datos válidos. Esta vista de prueba no envía la consulta.";
+    } else {
+      statusMessage.textContent = "El formulario todavía no está disponible. Tus datos no se enviaron.";
+    }
     return;
   }
-  trackEvent("aca_form_submit_preview", { profile: selectedProfile });
-  document.getElementById("form-status").textContent = "Vista previa: los datos se validaron correctamente. Falta conectar el formulario con el sistema de altas de ACA.";
+
+  // El servidor de ACA confirma la recepción. No pasar datos personales a GTM.
+  const button = form.querySelector('[type="submit"]');
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 12000);
+  const profile = selectedProfile;
+  submitting = true;
+  button.disabled = true;
+  form.setAttribute("aria-busy", "true");
+  statusMessage.textContent = "Enviando tu consulta…";
+  try {
+    const data = new FormData(form);
+    data.set("telefono", data.get("telefono").replace(/[\s-]/g, ""));
+    const response = await fetch(destination, {
+      method: "POST", mode: "same-origin", redirect: "error", body: data,
+      headers: {Accept: "application/json"}, signal: controller.signal
+    });
+    if (!response.ok || (await response.json())?.ok !== true) throw new Error("Sin confirmación");
+    trackEvent("aca_contact_confirmed", {profile});
+    form.reset();
+    fields.perfil.value = selectedProfile;
+    formStarted = false;
+    statusMessage.textContent = "Recibimos tu consulta. Te vamos a contactar.";
+  } catch {
+    statusMessage.textContent = "No pudimos confirmar el envío. Revisá tu conexión y volvé a intentarlo.";
+  } finally {
+    clearTimeout(timeout);
+    form.removeAttribute("aria-busy");
+    button.disabled = false;
+    submitting = false;
+  }
 });
 
 const query = new URLSearchParams(window.location.search);

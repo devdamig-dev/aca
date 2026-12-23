@@ -1,16 +1,67 @@
-# ACA · Seguí haciendo planes
+# ACA · Asociación
 
-[Vista de revisión](https://devdamig-dev.github.io/aca/socio/) · [Partner V2 en Figma](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=80-125) · [Pie de página en Figma](https://www.figma.com/design/N2eZT5iGUuHIAFf8yBlPFQ/aca-seguros?node-id=2345-1105)
+| Vista de revisión | Destino en ACA | Contenido |
+| --- | --- | --- |
+| [Pauta](https://devdamig-dev.github.io/aca/socio/) | [Siempre es mejor ser socio](https://promo.aca.org.ar/siempre-es-mejor-ser-socio/) | 25% durante 12 meses, sin carrusel de reseñas ni instructivo de auxilio |
+| [IA](https://devdamig-dev.github.io/aca/socio/ia/) | [Por qué ser socio ACA](https://www.aca.org.ar/promociones/por-que-ser-socio-aca/) | Versión extendida con auxilio, reseñas y espacio para la segunda promoción |
 
-Para probar la landing, ejecutar `php -S 127.0.0.1:8000` en la raíz del repositorio y abrir [la página local](http://127.0.0.1:8000/socio/).
+[Diseño de referencia](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=95-132) · [Asociación](https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C) · [Bases y condiciones](https://www.aca.org.ar/condiciones/marketing-y-medios/)
 
-## Vista de revisión y entrega
+«Quiero asociarme» y «Asociate hoy» abren el alta del ACA. «Quiero saber más» lleva al selector. La elección habilita el resto de la página. Cambiar el perfil mantiene los valores de las promociones, los datos escritos y las UTM. Las cinco preguntas frecuentes conservan la redacción específica de la campaña.
 
-- Solo la [vista de GitHub Pages](https://devdamig-dev.github.io/aca/socio/) carga cinco comentarios ficticios de `js/reviews-preview.js`. Cada tarjeta lleva la etiqueta «Ejemplo». El botón abre la ficha de la Sede Central. La vista de revisión no llama a Places.
-- En el ZIP de ACA, excluir `js/reviews-preview.js` y conservar el atributo `hidden` de la sección `#reviews`. Al servir el sitio fuera de la vista de revisión, el bloque queda oculto, sin espacio en blanco ni solicitudes a la API. Se puede conservar el endpoint PHP para una futura activación.
-- Para verificar la entrega, elegir los tres perfiles y revisar la pestaña Red hasta llegar al pie. No debe haber solicitudes a `reviews-preview.js` ni a `api/google-reviews.php`.
+## Preparar los archivos
 
-## Reseñas de Google para Sistemas de ACA
+La plantilla común es [landing.html](_src/landing.html). Los marcadores IA delimitan el contenido exclusivo de la versión completa. Los marcadores ACA delimitan el código exclusivo de entrega. Editar ahí los textos compartidos y regenerar las vistas con Python 3 antes de subir los cambios. CSS y JS son comunes. Las páginas generadas se sirven sin Python.
+
+Desde la carpeta `socio`, ejecutar estos comandos según el destino.
+
+```sh
+# Regenerar index.html e ia/index.html de revisión
+python3 _src/preparar.py
+
+# Crear una entrega independiente en un directorio nuevo fuera del sitio
+python3 _src/preparar.py --aca ../../entrega-aca
+```
+
+Cada directorio de entrega incluye sus propios recursos. El de Pauta va en el dominio promo y el de IA dentro de promociones en el dominio www. Usar el contenido de cada carpeta en la ruta indicada en la tabla. Los HTML de revisión comparten recursos e impiden indexación. Solo los archivos de entrega tienen el contenedor GTM-N66LS8. El script está junto al inicio de head y el iframe noscript abre body. Se conserva noindex en Pauta y la página IA lleva su URL canónica sin esa restricción.
+
+## Actualizar los textos desde Sistemas
+
+Cada valor es texto HTML con una clave estable en `data-aca`. El servidor puede escribirlo directamente con escape HTML. Para actualizarlo en el navegador, llamar después de la carga de app.js a `window.ACASocios.actualizar(valores)` con un objeto de cadenas. Se reemplazan mediante textContent todas las apariciones de cada clave, incluidas las variantes de escritorio y celular. Los datos del servidor tienen que venir formateados, con pesos, separadores o porcentajes cuando correspondan.
+
+```js
+// Ejemplo con los textos iniciales del diseño
+window.ACASocios.actualizar({
+  "globo-combustible": "Hasta $18.000 por mes",
+  "globo-lubricantes": "Tope mensual $370.000",
+  "descuento-combustible": "5%"
+})
+```
+
+| Datos | Claves |
+| --- | --- |
+| Globos completos | `globo-combustible`, `globo-supermercados`, `globo-hoteles`, `globo-pic`, `globo-salidas`, `globo-lubricantes` |
+| Porcentajes | `descuento-` seguido de combustible, supermercados, hoteles, pic o lubricantes |
+| Alianzas | `descuento-` seguido de sportclub-aca, sportclub, mykeego, hertz, avis, etia-estaciones, etia-cargador, etia-instalacion o etia-red |
+| Cuotas desde | `cuota-moto`, `cuota-auto` |
+| Promoción principal | `promo-descuento`, `promo-plazo` |
+| Segunda promoción solo en IA | `promo-2-descuento`, `promo-2-plazo` |
+
+Cada cuota vacía muestra un acceso a la calculadora del alta. Al cargar el importe aparece «Desde» con ese valor. La segunda oferta se muestra cuando están completos ambos textos. Antes de activarla, confirmar vigencia, bases y código de asociación. Las claves de texto no cambian el destino de los enlaces. Se puede retirar la segunda oferta o una cuota pasando una cadena vacía. Los cambios en el navegador duran hasta recargar. Para mantenerlos, la fuente de ACA debe proveerlos en cada carga.
+
+## Contacto y Salesforce
+
+El formulario es una solicitud de contacto. El alta de socio se realiza en el sitio de ACA. En revisión, el formulario permite probar la validación sin transmitir datos. En la entrega, hasta configurar el receptor se ofrece el Centro de Atención Telefónica de ACA.
+
+Para habilitar el envío, definir en el formulario `#join-form` del HTML de entrega el atributo `action` con la ruta del receptor HTTPS en el mismo origen. El servidor debe validar los campos, el consentimiento y las protecciones contra abuso, manejar duplicados e integrar la solicitud al recorrido de Salesforce. Mantener credenciales y configuraciones privadas en el servidor.
+
+- POST multipart/form-data con `nombre`, `apellido`, `codigo_area`, `telefono`, `email`, `privacidad=1`, `perfil`, `version` y las cinco UTM source, medium, campaign, content y term. El teléfono local se envía sin espacios ni guiones.
+- Responder sin redirección, con estado 2xx y JSON `{"ok":true}` solo después de aceptar la solicitud. Cualquier otro resultado conserva los datos para reintentar.
+- La capa de datos diferencia `landing` (pauta o ia) y `profile`. Registra selección, clic de asociación, inicio de formulario y, ante confirmación del servidor, `aca_contact_confirmed`. El evento `aca_form_submit_preview` es de prueba. Ninguno de estos eventos acredita un alta de socio. No se envían campos personales a la capa de datos desde este código.
+
+## Reseñas en IA
+
+En GitHub Pages hay cinco comentarios ficticios identificados como ejemplos. La exportación excluye el archivo de muestras y conserva oculta la sección de reseñas de IA. Pauta excluye también el HTML y el script de reseñas y el endpoint PHP.
 
 La ficha elegida es [Automóvil Club Argentino, Sede Central](https://www.google.com/maps/search/?api=1&query=Autom%C3%B3vil+Club+Argentino+Sede+Central&query_place_id=ChIJc8-0_WG1vJURlPXyIQVjZdw), Av. del Libertador 1850, CABA. El identificador es `ChIJc8-0_WG1vJURlPXyIQVjZdw`. El carrusel corresponde exclusivamente a esa ficha.
 
@@ -30,31 +81,11 @@ Cuando el visitante elige un perfil y llega a la sección, la página solicita l
 
 [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details) · [Costos y cuotas](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing) · [Seguridad de las claves](https://developers.google.com/maps/api-security-best-practices) · [Políticas de uso y atribución](https://developers.google.com/maps/documentation/places/web-service/policies)
 
-## Recorridos
+## Verificación antes de publicar
 
-- Los dos botones del encabezado llevan al selector hasta que se elige un perfil. La selección habilita el contenido y el pie de página.
-- Autonomía, respaldo y aventuras tienen sus propios textos, destacados, foto de asociación, imágenes de beneficios y fondo institucional. Se puede cambiar de perfil sin recargar. Los datos y las UTM se conservan.
-- La versión móvil toma como referencia el marco de Autonomía para los tres perfiles. Apila las opciones, cambia el orden de la promoción y de los beneficios, permite deslizar las tarjetas o tocar los indicadores y presenta las alianzas como desplegables.
-- Las animaciones de portada y de entrada, las transiciones y el desplazamiento suave respetan la preferencia de movimiento reducido del dispositivo.
-- El carrusel de Google muestra hasta tres reseñas completas desde 1024 px, dos entre 761 y 1023 px y una hasta 760 px. Las flechas solo aparecen cuando hay más tarjetas y avanzan o retroceden una por vez.
-- Los textos de descuentos y topes se renderizan en HTML. Se ampliaron las etiquetas para mostrar los importes completos.
+- Revisar los tres perfiles con teclado, celular y escritorio. Probar el cambio de perfil y los carruseles. Confirmar las bases junto a las cuotas y en el pie.
+- Verificar cuotas, topes y promociones con la fuente comercial de ACA. Revisar en ambos tamaños los seis globos y el orden de los descuentos.
+- Validar con el receptor de prueba de ACA una solicitud aceptada y una rechazada. Comprobar la llegada a Salesforce y el consentimiento. Verificar el contenedor en Tag Assistant y descartar conversiones duplicadas.
+- Confirmar que las rutas de publicación sirvan correctamente sus recursos, que ninguna solicite los ejemplos y que Pauta tampoco consulte la API de reseñas.
 
-## Recursos
-
-- `index.html`, `css/styles.css` y `js/app.js` contienen la página. Los datos de los perfiles están en `PROFILE_DATA`. Incluir `assets/v2/` y la imagen móvil de Servicios del auto `assets/benefit-autonomia-auto.png`.
-- Las bajadas usan Avenir Medium (500) o Avenir Next Medium instaladas en el dispositivo. Cuando no están disponibles se carga Nunito Sans Medium (500) desde `assets/v2/fonts/` con licencia OFL. Los íconos de Phosphor incluyen la licencia MIT.
-- La vista de revisión conserva `noindex,nofollow`. Los eventos `aca_profile_selected`, `aca_join_cta_click`, `aca_form_start` y `aca_form_submit_preview` quedan en `dataLayer`. El último solo registra la validación local.
-
-## Pruebas de regresión
-
-1. Verificar el bloqueo inicial, la navegación con teclado y la selección de los tres perfiles. Cambiar de perfil y comprobar el título, las imágenes, el campo oculto y la persistencia de las UTM.
-2. Revisar los descuentos sin cortes, el desplazamiento de tarjetas, las flechas de reseñas en ambos sentidos, la última tarjeta completa, el texto expandible y las preguntas frecuentes.
-3. Alternar escritorio y móvil con un perfil elegido. Las tres alianzas deben mostrarse en escritorio y SportClub debe abrirse inicialmente en móvil.
-4. Probar valores vacíos, teléfono inválido y datos de prueba válidos. Confirmar que el formulario no transmite los datos ni dispara una conversión de alta real.
-5. Comprobar en los tres perfiles que «Bases y Condiciones» abre el [reglamento de Marketing y Medios](https://www.aca.org.ar/condiciones/marketing-y-medios/) en otra pestaña y conserva el recorrido elegido.
-
-## Antes de publicar en ACA
-
-- Completar los importes de moto y auto. Validar promoción, topes, cobertura, respuestas de preguntas frecuentes y condiciones con ACA.
-- Mantener ocultas las reseñas hasta que ACA solicite su activación.
-- Integrar el destino real del formulario y validar altas. Incorporar el contenedor GTM aprobado y medir la conversión tras la confirmación del servidor.
+Las fuentes locales Avenir Medium y Black tienen respaldo en Nunito Sans, incluida bajo OFL. Los íconos de Phosphor conservan la licencia MIT.
