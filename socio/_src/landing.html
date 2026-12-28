@@ -2,6 +2,23 @@
 <html lang="es-AR" data-landing="{{version}}">
 <head>
   <meta charset="utf-8">
+  <!-- PREVIEW -->
+  <script>
+    (() => {
+      if (!location.search) return;
+      const url = new URL(location.href);
+      const params = url.search.slice(1).split("&");
+      const keep = params.filter(part => {
+        const [entry] = new URLSearchParams(part);
+        return !entry || entry[0].toLowerCase() !== "utm_source" ||
+          entry[1].trim().toLowerCase() !== "chatgpt.com";
+      });
+      if (keep.length === params.length) return;
+      url.search = keep.join("&");
+      history.replaceState(history.state, "", url.href);
+    })();
+  </script>
+  <!-- /PREVIEW -->
   <!-- ACA -->
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

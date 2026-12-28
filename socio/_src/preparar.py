@@ -16,7 +16,7 @@ PAGES = {
 def render(version, delivery):
     title, url = PAGES[version]
     html = (ROOT / '_src/landing.html').read_text(encoding='utf-8')
-    for tag, keep in [('IA', version == 'ia'), ('ACA', delivery)]:
+    for tag, keep in [('IA', version == 'ia'), ('ACA', delivery), ('PREVIEW', not delivery)]:
         marker = rf'^[ ]*<!-- {tag} -->\n(.*?)^[ ]*<!-- /{tag} -->\n'
         html = re.sub(marker, r'\1' if keep else '', html, flags=re.S|re.M)
     meta = [] if delivery else ['<meta name="robots" content="noindex,nofollow">']
