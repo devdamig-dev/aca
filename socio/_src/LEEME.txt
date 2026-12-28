@@ -1,0 +1,87 @@
+ACA · SOCIOS
+Prueba de las dos páginas en servidor PHP
+
+1. Instalación
+
+Usar un entorno de prueba con PHP 8 o superior. Cada carpeta es independiente.
+Copiar su contenido completo sin cambiar las rutas internas de los recursos.
+El documento inicial es index.php. Si ya existe un index.html, usar otra
+carpeta de prueba o abrir index.php explícitamente.
+
+Versión extensa (IA)
+    promociones/por-que-ser-socio-aca/
+    Destino previsto en www.aca.org.ar
+
+Versión corta (Pauta)
+    siempre-es-mejor-ser-socio/
+    Destino previsto en promo.aca.org.ar
+
+Para probar en una computadora con PHP, abrir una terminal en la carpeta
+que contiene este archivo y ejecutar
+    php -S 127.0.0.1:8080
+
+Abrir las páginas en el navegador
+    http://127.0.0.1:8080/promociones/por-que-ser-socio-aca/
+    http://127.0.0.1:8080/siempre-es-mejor-ser-socio/
+
+2. Qué revisar
+
+Mantener 'pruebas' en true en ambos config.php. Elegir uno de los tres
+perfiles para desplegar el contenido. El formulario valida datos ficticios
+en el navegador sin enviarlos. GTM queda inactivo y ambas páginas piden
+no indexación. Los botones de asociación abren el sitio real del ACA.
+Para revisar el destino alcanza con abrir el primer paso, sin confirmar altas.
+
+En la versión extensa, verificar los dos botones y sus respectivas bases.
+    25% por 12 meses         alta_25 = 323B3C
+    50% los primeros 3 meses alta_50 = 3539 (provisorio)
+El valor de cada entrada en config.php es la URL completa.
+Confirmar el enlace del 50% y la atribución de campaña antes de publicar.
+Los accesos generales conservan el destino del 25%.
+
+En Pauta, verificar una sola promoción y las cuotas de moto y auto.
+En celular, las cuotas quedan debajo de «Asociate hoy» y encima del 25%.
+En escritorio, el 25% aparece antes de las cuotas.
+
+3. Importes y topes
+
+Editar 'textos' en el config.php de cada versión o actualizar en el navegador
+después de cargar js/app.js. Las claves también son los ID del HTML.
+Las dos cuotas son exclusivas de Pauta. Usar el importe con $ y separadores.
+La palabra «Desde» está en el diseño. En pruebas, $XX.XXX indica que falta
+el valor. En producción, sin importe, se ofrece consultar la cuota en el alta.
+
+Los seis globos se reemplazan con la frase completa en ambas versiones.
+Claves disponibles
+    cuota-moto, cuota-auto
+    globo-combustible, globo-supermercados, globo-hoteles
+    globo-pic, globo-salidas, globo-lubricantes
+
+Ejemplo con variables de Sistemas ya formateadas
+    window.ACASocios.actualizar({
+      "cuota-moto": importeMoto,
+      "cuota-auto": importeAuto,
+      "globo-combustible": textoCombustible
+    })
+
+4. Antes de pasar a producción
+
+- Validar precios, topes, vigencia y URL de las dos promociones. En IA,
+  cambiar alta_50_confirmada a true solo tras verificar la URL del 50%.
+  Si sigue en false, producción oculta la segunda promoción y sus bases.
+- Para las consultas de contacto, Sistemas debe integrar el receptor de
+  Salesforce. Indicar en receptor_contacto una ruta del mismo dominio HTTPS,
+  por ejemplo /api/contacto.php. Si se deja vacío, en producción se muestra
+  el teléfono de atención. El receptor no forma parte de esta entrega.
+  Recibe POST multipart con nombre, apellido, codigo_area, telefono, email,
+  privacidad=1, perfil, version, utm_source, utm_medium, utm_campaign,
+  utm_content y utm_term. Debe validar en servidor, evitar duplicados y abuso
+  y responder HTTP 2xx con {"ok":true} solo al confirmar la recepción.
+- Reseñas de IA desactivadas de origen. Para activarlas se requiere cURL,
+  una clave de Places API (New) en la variable de entorno del servidor
+  ACA_GOOGLE_PLACES_API_KEY y mostrar_resenas en true. Configurar límites de
+  uso y costos antes de habilitar. No hay reseñas de ejemplo en el paquete.
+- Con las integraciones verificadas, poner pruebas en false para habilitar
+  GTM-N66LS8 y quitar los importes de muestra. Validar con Tag Assistant.
+  aca_join_cta_click distingue los botones de IA por promotion ("25" o "50").
+  Un clic no confirma una asociación.

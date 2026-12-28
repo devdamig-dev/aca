@@ -27,7 +27,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v2/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v2/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./css/styles.css?v=socios-2812">
+  <link rel="stylesheet" href="./css/styles.css?v=socios-2812b">
 </head>
 <body>
   <header class="hero" id="top">
@@ -98,37 +98,28 @@
         <h2>Tu próximo plan empieza siendo Socio ACA.</h2>
         <p class="next-plan__lead">Más beneficios para tu día a día, más posibilidades para hacer nuevos planes y la tranquilidad de saber que contás con nosotros. Asociarte es simple y podés hacerlo 100% online.</p>
         <ol class="join-steps">
-          <li>Seleccioná en qué te movés: auto o moto.</li>
+          <li>Elegí la promoción que más te convenga.</li>
           <li>Completá tus datos online.</li>
           <li>Confirmá tu alta y empezá a disfrutar de ACA.</li>
         </ol>
-        <a class="button button--yellow next-plan__button" data-action="join" href="https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C">Asociate hoy</a>
-        <div class="starting-options">
-          <div class="discount-note">
-            <strong><span data-aca="promo-descuento">25% OFF</span> <span data-aca="promo-plazo">por 12 meses</span></strong>
-            <span>Asociándote ahora</span>
-          </div>
-          <div class="discount-note discount-note--extra">
-            <strong><span data-aca="promo-2-descuento">50% OFF</span> <span data-aca="promo-2-plazo">los primeros 3 meses</span></strong>
-            <span>Con pago recurrente</span>
-          </div>
-          <div class="starting-option">
-            <span class="vehicle vehicle--moto" aria-hidden="true"></span>
-            <span class="quote-label">Moto</span>
-            <span class="quote-value">Desde <strong id="cuota-moto" data-aca="cuota-moto">$XX.XXX</strong></span>
-            <a class="quote-fallback" data-action="join" href="https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C">Consultá la cuota</a>
-          </div>
-          <div class="starting-option">
-            <span class="vehicle vehicle--car" aria-hidden="true"></span>
-            <span class="quote-label">Auto</span>
-            <span class="quote-value">Desde <strong id="cuota-auto" data-aca="cuota-auto">$XX.XXX</strong></span>
-            <a class="quote-fallback" data-action="join" href="https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C">Consultá la cuota</a>
-          </div>
-          <div class="plan-terms">
-            <p>Promociones no acumulables.</p>
-            <a href="https://www.aca.org.ar/condiciones/marketing-y-medios/" target="_blank" rel="noopener noreferrer">Bases y condiciones<span class="terms-rate"> del 25%</span></a>
-            <a class="terms-extra" href="https://www.aca.org.ar/condiciones/debito-automatico/" target="_blank" rel="noopener noreferrer">Bases y condiciones del 50%</a>
-          </div>
+        <div class="promo-options" id="promociones">
+          <article class="promo-option" aria-labelledby="promo-25">
+            <div>
+              <h3 id="promo-25"><span data-aca="promo-descuento">25% OFF</span> <span data-aca="promo-plazo">por 12 meses</span></h3>
+              <p>Asociándote ahora</p>
+            </div>
+            <a class="button button--yellow" data-action="join" data-promo="25" href="https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C"><span>Quiero el <span data-aca="promo-descuento">25% OFF</span></span></a>
+            <a class="promo-terms" href="https://www.aca.org.ar/condiciones/marketing-y-medios/" target="_blank" rel="noopener noreferrer" aria-describedby="promo-25">Bases y condiciones</a>
+          </article>
+          <article class="promo-option promo-option--extra" aria-labelledby="promo-50">
+            <div>
+              <h3 id="promo-50"><span data-aca="promo-2-descuento">50% OFF</span> <span data-aca="promo-2-plazo">los primeros 3 meses</span></h3>
+              <p>Con pago recurrente</p>
+            </div>
+            <a class="button button--yellow" data-action="join" data-promo="50" href="https://www.aca.org.ar/aca/socios/asociacion/?id=3539"><span>Quiero el <span data-aca="promo-2-descuento">50% OFF</span></span></a>
+            <a class="promo-terms" href="https://www.aca.org.ar/condiciones/debito-automatico/" target="_blank" rel="noopener noreferrer" aria-describedby="promo-50">Bases y condiciones</a>
+          </article>
+          <p class="promo-exclusivity">Promociones no acumulables.</p>
         </div>
       </div>
       <div class="next-plan__photo">
@@ -194,7 +185,7 @@
       </div>
     </section>
 
-    <section class="reviews" id="reviews" aria-labelledby="review-title" hidden>
+    <section class="reviews" id="reviews" aria-labelledby="review-title" hidden data-ejemplos>
       <div class="section-shell">
         <div class="section-heading">
           <p class="eyebrow">Experiencias reales</p>
@@ -316,7 +307,7 @@
             <li><span class="symbol" data-icon="seal-percent" aria-hidden="true"></span>Descuentos en tus consumos y actividades de todos los días.</li>
           </ul>
         </div>
-        <form class="contact-form" id="join-form" method="post" aria-labelledby="contact-title" novalidate>
+        <form class="contact-form" id="join-form" method="post" data-prueba aria-labelledby="contact-title" novalidate>
           <div class="form-intro">
             <h3 id="contact-title">Si aún tenés dudas, dejanos tus datos</h3>
             <p>Te vamos a contactar para responder tus consultas sobre cómo asociarte.</p>
@@ -367,7 +358,7 @@
   </footer>
 
   <noscript><p class="noscript">Para elegir tu experiencia y continuar, habilitá JavaScript en tu navegador.</p></noscript>
-  <script src="./js/app.js?v=socios-2312" defer></script>
-  <script src="./js/reviews.js?v=socios-2312" defer></script>
+  <script src="./js/app.js?v=socios-2812b" defer></script>
+  <script src="./js/reviews.js?v=socios-2812b" defer></script>
 </body>
 </html>

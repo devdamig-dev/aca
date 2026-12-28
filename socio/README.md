@@ -7,11 +7,11 @@
 
 [Diseño de referencia](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=95-132) · [Asociación](https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C) · [Bases del 25%](https://www.aca.org.ar/condiciones/marketing-y-medios/) · [Bases del 50%](https://www.aca.org.ar/condiciones/debito-automatico/)
 
-«Quiero asociarme» y «Asociate hoy» abren el alta del ACA. «Quiero saber más» lleva al selector. La elección habilita el resto de la página. Cambiar el perfil mantiene los valores de las promociones, los datos escritos y las UTM. Las cinco preguntas frecuentes conservan la redacción específica de la campaña.
+En IA, cada promoción incluye su botón de alta y sus bases. El primer paso invita a elegir una oferta. En Pauta se mantiene «Asociate hoy». Hasta 760 px las cuotas de moto y auto van junto al botón y el descuento va debajo. Por encima de ese ancho se ve primero el descuento. Los botones generales conservan el alta original del ACA. «Quiero saber más» lleva al selector. La elección habilita el resto de la página. Cambiar el perfil mantiene los valores de las promociones, los datos escritos y las UTM. Las cinco preguntas frecuentes conservan la redacción específica de la campaña.
 
 ## Preparar los archivos
 
-La plantilla común es [landing.html](_src/landing.html). Los marcadores IA delimitan el contenido exclusivo de la versión completa. Los marcadores ACA delimitan el código exclusivo de entrega. Editar ahí los textos compartidos y regenerar las vistas con Python 3 antes de subir los cambios. CSS y JS son comunes. Las páginas generadas se sirven sin Python.
+La plantilla común es [landing.html](_src/landing.html). Los marcadores IA y PAUTA separan las variantes. ACA y PREVIEW delimitan lo exclusivo de PHP y GitHub Pages, respectivamente. GTM y SEGUNDA se condicionan en el servidor. Las plantillas de PHP están en `_src` junto a la plantilla HTML. Editar ahí los textos compartidos y regenerar las vistas con Python 3 antes de subir los cambios. CSS y JS son comunes. Las páginas generadas se sirven sin Python.
 
 Desde la carpeta `socio`, ejecutar estos comandos según el destino.
 
@@ -23,7 +23,14 @@ python3 _src/preparar.py
 python3 _src/preparar.py --aca ../../entrega-aca
 ```
 
-Cada directorio de entrega incluye sus propios recursos. El de Pauta va en el dominio promo y el de IA dentro de promociones en el dominio www. Usar el contenido de cada carpeta en la ruta indicada en la tabla. Los HTML de revisión comparten recursos e impiden indexación. Solo los archivos de entrega tienen el contenedor GTM-N66LS8. El script está junto al inicio de head y el iframe noscript abre body. Se conserva noindex en Pauta y la página IA lleva su URL canónica sin esa restricción.
+Cada directorio incluye `index.php`, `config.php` y sus recursos. Usar PHP 8 o superior, con index.php como documento inicial. Probar en un directorio separado, sin sobrescribir el sitio activo. No se requiere instalar dependencias. En GitHub Pages se sirven solamente las vistas HTML de revisión.
+
+En `config.php`, mantener `pruebas` en `true` para QA. Ambas vistas solicitan no indexación, no cargan GTM y permiten validar el formulario en el navegador sin enviar datos. Los botones abren el alta real del ACA. No completar altas de prueba en producción.
+
+- `alta_25` contiene la URL provista para el 25% y los accesos generales.
+- `alta_50` solo aparece en IA. Se usa provisionalmente el código 3539 de [otra campaña del ACA](https://promo.aca.org.ar/socios/socias/hacete-socia/). Verificar la URL completa, su atribución y el beneficio con ACA. En producción, el segundo bloque solo aparece con `alta_50_confirmada` en `true` y una URL de alta válida y distinta. Durante QA las dos opciones ya están visibles.
+- En producción, `pruebas` en `false` activa el contenedor GTM-N66LS8 en head y su iframe al inicio de body. Pauta mantiene noindex. IA conserva la URL canónica sin esa restricción.
+- Los valores de `textos` se imprimen con escape HTML. Es posible asignar los seis globos y, en Pauta, las dos cuotas desde PHP o desde el navegador.
 
 ## Actualizar los textos desde Sistemas
 
@@ -45,31 +52,33 @@ window.ACASocios.actualizar({
 | Globos completos | `globo-combustible`, `globo-supermercados`, `globo-hoteles`, `globo-pic`, `globo-salidas`, `globo-lubricantes` |
 | Porcentajes | `descuento-` seguido de combustible, supermercados, hoteles, pic o lubricantes |
 | Alianzas | `descuento-` seguido de sportclub-aca, sportclub, mykeego, hertz, avis, etia-estaciones, etia-cargador, etia-instalacion o etia-red |
-| Cuotas desde | `cuota-moto`, `cuota-auto` |
+| Cuotas desde, solo Pauta | `cuota-moto`, `cuota-auto` |
 | Promoción principal | `promo-descuento`, `promo-plazo` |
 | Segunda promoción solo en IA | `promo-2-descuento`, `promo-2-plazo` |
 
-Las dos cuotas y los seis globos también tienen un `id` idéntico a su clave. Si el script de ACA ya trabaja por ID, puede escribir después de que exista el HTML, sin depender de app.js.
+Las dos cuotas de Pauta y los seis globos de ambas versiones también tienen un `id` idéntico a su clave. Si el script de ACA ya trabaja por ID, puede escribir después de que exista el HTML, sin depender de app.js.
 
 ```js
+// Solo Pauta
 document.getElementById("cuota-moto").textContent = importeMoto
 document.getElementById("cuota-auto").textContent = importeAuto
+// Ambas versiones
 document.getElementById("globo-lubricantes").textContent = "Tope mensual $370.000"
 ```
 
-En las cuotas, enviar solo el importe con el signo $ y los separadores. «Desde» ya forma parte del HTML. En los globos se reemplaza la frase completa. La revisión muestra `$XX.XXX` como ejemplo de espacio. En la entrega, si falta el importe, se ve «Consultá la cuota» con un enlace al alta. Al recibir el valor, aparece «Desde» con el importe. Los cambios en el navegador duran hasta recargar. La fuente de ACA debe proveer los datos en cada carga.
+En las cuotas, enviar solo el importe con el signo $ y los separadores. «Desde» ya forma parte del HTML. En los globos se reemplaza la frase completa. Las vistas de revisión y el PHP en pruebas muestran `$XX.XXX` sin importes configurados. En producción, si falta el importe, se ve «Consultá la cuota» con un enlace al alta. Al recibir el valor, aparece «Desde» con el importe. Los cambios en el navegador duran hasta recargar. La fuente de ACA debe proveer los datos en cada carga.
 
 El plazo forma parte del descuento. Usar «por 12 meses» en `promo-plazo` y «los primeros 3 meses» en `promo-2-plazo`. Las promociones son alternativas. Para retirar la segunda oferta y sus bases, enviar una cadena vacía en `promo-2-plazo`. Los botones generales mantienen el código de alta `323B3C`. Antes de publicar IA, confirmar con ACA el enlace del 50%. Ninguna clave de texto modifica los enlaces.
 
 ## Contacto y Salesforce
 
-El formulario es una solicitud de contacto. El alta de socio se realiza en el sitio de ACA. En revisión, el formulario permite probar la validación sin transmitir datos. En la entrega, hasta configurar el receptor se ofrece el Centro de Atención Telefónica de ACA.
+El formulario es una solicitud de contacto. El alta de socio se realiza en el sitio de ACA. En revisión, el formulario permite probar la validación sin transmitir datos. En producción, hasta configurar el receptor se ofrece el Centro de Atención Telefónica de ACA.
 
-Para habilitar el envío, definir en el formulario `#join-form` del HTML de entrega el atributo `action` con la ruta del receptor HTTPS en el mismo origen. El servidor debe validar los campos, el consentimiento y las protecciones contra abuso, manejar duplicados e integrar la solicitud al recorrido de Salesforce. Mantener credenciales y configuraciones privadas en el servidor.
+Para habilitar el envío en producción, definir `receptor_contacto` en `config.php` con la ruta del receptor desde la raíz del mismo dominio HTTPS, por ejemplo `/api/contacto.php`. El receptor lo provee Sistemas. El servidor debe validar los campos, el consentimiento y las protecciones contra abuso, manejar duplicados e integrar la solicitud al recorrido de Salesforce. Mantener credenciales y configuraciones privadas en el servidor.
 
 - POST multipart/form-data con `nombre`, `apellido`, `codigo_area`, `telefono`, `email`, `privacidad=1`, `perfil`, `version` y las cinco UTM source, medium, campaign, content y term. El teléfono local se envía sin espacios ni guiones.
 - Responder sin redirección, con estado 2xx y JSON `{"ok":true}` solo después de aceptar la solicitud. Cualquier otro resultado conserva los datos para reintentar.
-- La capa de datos diferencia `landing` (pauta o ia) y `profile`. Registra selección, clic de asociación, inicio de formulario y, ante confirmación del servidor, `aca_contact_confirmed`. El evento `aca_form_submit_preview` es de prueba. Ninguno de estos eventos acredita un alta de socio. No se envían campos personales a la capa de datos desde este código.
+- La capa de datos diferencia `landing` (pauta o ia) y `profile`. El evento `aca_join_cta_click` incluye `promotion` con el identificador 25 o 50 para los botones de IA y null en los accesos generales. Registra selección, clic de asociación, inicio de formulario y, ante confirmación del servidor, `aca_contact_confirmed`. El evento `aca_form_submit_preview` es de prueba. Ninguno de estos eventos acredita un alta de socio. No se envían campos personales a la capa de datos desde este código.
 
 ## Reseñas en IA
 
@@ -81,14 +90,14 @@ La ficha elegida es [Automóvil Club Argentino, Sede Central](https://www.google
 2. En el proyecto de Google Cloud de ACA, habilitar Places API (New) con facturación, crear una clave exclusiva para el servidor y restringirla a esa API y a las IP públicas de salida de ACA. Configurar cuotas y alertas de gasto en Google Cloud y limitar la frecuencia de solicitudes al endpoint en el servidor o WAF. Las alertas por sí solas no limitan el gasto.
 3. Configurar `ACA_GOOGLE_PLACES_API_KEY` como variable de entorno del proceso PHP que sirve la web. Comprobar que `getenv` pueda leerla después de recargar el servicio. Mantener el valor fuera del repositorio, los archivos públicos, el HTML y el JavaScript.
 4. Excluir esta ruta de la caché del servidor y del CDN. Mantener la atribución a Google Maps y a los autores. Verificar que los términos de uso y la política de privacidad públicos incluyan las referencias a Google requeridas para la publicación.
-5. Solo cuando ACA decida mostrar las reseñas reales, quitar `hidden` del elemento `<section id="reviews">` en la página. Conservar los atributos de visibilidad de sus elementos internos.
+5. Para mostrar reseñas reales, activar `mostrar_resenas` en el archivo `config.php` de IA después de configurar la clave y cURL.
 
 Cuando el visitante elige un perfil y llega a la sección, la página solicita las reseñas una sola vez por carga. Cambiar de perfil o mover las flechas no repite la consulta. La solicitud a Place Details (New) con el campo `reviews` puede generar cargos de la categoría Enterprise + Atmosphere. Google devuelve hasta cinco reseñas por relevancia. Se conserva el texto original, la puntuación, el autor y el enlace de cada reseña, sin persistir el contenido. El botón usa `googleMapsLinks.reviewsUri` cuando está disponible.
 
 **Prueba de activación en el servidor de ACA**
 
 - Abrir la landing, elegir un perfil y llegar a las reseñas. Verificar en Red una única solicitud GET a `api/google-reviews.php` con estado 200 y el identificador de la sede central. Confirmar que el navegador nunca recibe la clave. Comparar los autores y los enlaces con Google Maps.
-- Sin clave o sin cURL se devuelve 503. Si falla la consulta a Google se devuelve 502. Si no hay resultados, se recibe una lista vacía. En todos estos casos se mantiene el enlace directo a las reseñas y se ocultan las tarjetas y flechas.
+- Sin clave o sin cURL se devuelve 503. Si falla la consulta a Google se devuelve 502. Si no hay resultados, se recibe una lista vacía. Si la sección está habilitada pero falla la consulta, se mantiene el enlace directo y se ocultan las tarjetas. Sin clave, cURL o habilitación, se omite la sección completa de la vista.
 - Si una prueba falla, revisar las restricciones de IP, la cuota, la facturación y la disponibilidad de la variable para PHP. Evitar registrar la clave o el contenido de las reseñas.
 
 [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details) · [Costos y cuotas](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing) · [Seguridad de las claves](https://developers.google.com/maps/api-security-best-practices) · [Políticas de uso y atribución](https://developers.google.com/maps/documentation/places/web-service/policies)

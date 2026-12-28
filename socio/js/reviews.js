@@ -134,7 +134,7 @@ async function loadReviews() {
 
 // El servidor de ACA nunca debe importar datos de muestra ni consultar Google
 // mientras la sección tenga el atributo hidden.
-if (location.hostname === "devdamig-dev.github.io" && location.pathname.startsWith("/aca/socio/ia/")) {
+if (reviewSection.hasAttribute("data-ejemplos")) {
   import("./reviews-preview.js?v=1").then(({examples}) => {
     reviewSection.querySelector(".eyebrow").textContent = "Reseñas de ejemplo";
     reviewSection.querySelector(".section-heading p:last-child").textContent =

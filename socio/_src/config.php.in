@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+
+// Usar true en el servidor de pruebas. Con false se habilita la medición de campaña.
+return [
+    'pruebas' => true,
+    'alta_25' => '{{asociacion}}',
+    <!-- IA -->
+    // Provisorio. Verificar campaña y atribución antes de habilitar en producción.
+    'alta_50' => '{{asociacion50}}',
+    'alta_50_confirmada' => false,
+    'mostrar_resenas' => false,
+    <!-- /IA -->
+    // Ruta relativa a la raíz del mismo dominio. Dejar vacía hasta conectar Salesforce.
+    'receptor_contacto' => '',
+    'textos' => [
+        <!-- PAUTA -->
+        // Incluir el signo $ y los separadores, sin la palabra «Desde».
+        'cuota-moto' => '',
+        'cuota-auto' => '',
+        <!-- /PAUTA -->
+        // Los globos se reemplazan completos.
+        {{globos}}
+    ],
+];

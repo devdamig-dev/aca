@@ -29,6 +29,10 @@ if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin') !== 'same-origin'
     unavailable(403);
 }
 
+$configPath = dirname(__DIR__) . '/config.php';
+if (!is_file($configPath) || ((require $configPath)['mostrar_resenas'] ?? false) !== true) {
+    unavailable(503);
+}
 $key = trim((string) getenv('ACA_GOOGLE_PLACES_API_KEY'));
 if ($key === '' || preg_match('/[\r\n]/', $key) || !extension_loaded('curl')) {
     unavailable(503);

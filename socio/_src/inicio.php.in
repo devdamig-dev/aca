@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+
+$config = require __DIR__ . '/config.php';
+$pruebas = ($config['pruebas'] ?? true) !== false;
+$esc = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$texto = static fn(string $clave): string => $esc(trim((string) ($config['textos'][$clave] ?? '')));
+$esAlta = static fn(string $url): bool => preg_match('~^https://www\.aca\.org\.ar/aca/socios/asociacion/\?id=[A-Za-z0-9]+(?:&|$)~D', $url)
+    && filter_var($url, FILTER_VALIDATE_URL) !== false;
+$alta25 = trim($config['alta_25']);
+if (!$esAlta($alta25)) {
+    http_response_code(500);
+    exit('Revisar la configuración del alta.');
+}
+<!-- IA -->
+$alta50 = trim($config['alta_50'] ?? '');
+$mostrar50 = ($pruebas || $config['alta_50_confirmada'] === true) && $esAlta($alta50) && $alta50 !== $alta25;
+$mostrarResenas = $config['mostrar_resenas'] === true && extension_loaded('curl')
+    && trim((string) getenv('ACA_GOOGLE_PLACES_API_KEY')) !== '';
+<!-- /IA -->
+$receptor = $pruebas ? '' : trim($config['receptor_contacto'] ?? '');
+if (!preg_match('~^/[a-zA-Z0-9][a-zA-Z0-9_./-]*$~D', $receptor)) {
+    $receptor = '';
+}
+$mostrarFormulario = $pruebas || $receptor !== '';
+if ($pruebas) {
+    header('X-Robots-Tag: noindex, nofollow');
+    header('Cache-Control: no-store');
+}
+?>

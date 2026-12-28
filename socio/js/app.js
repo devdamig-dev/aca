@@ -176,7 +176,7 @@ function watchProfile() {
 
 observeEntrance([
   ".selector .eyebrow", ".selector h2", ".selector__intro", ".profile-option",
-  ".next-plan h2", ".next-plan__lead", ".join-steps li", ".next-plan__photo", ".starting-options",
+  ".next-plan h2", ".next-plan__lead", ".join-steps li", ".next-plan__photo", ".starting-options", ".promo-option",
   ".benefits .section-heading", ".benefit-card", ".savings-claim", ".alliance-card",
   ".reviews .section-heading", ".review-list", ".assistance .section-heading", ".assistance-card",
   ".history__copy", ".stat-card", ".faq__intro", ".faq__items", ".contact__copy", ".contact-form"
@@ -239,7 +239,8 @@ document.querySelectorAll('[data-action="join"]').forEach(link => {
   link.addEventListener("click", () => {
     trackEvent("aca_join_cta_click", {
       profile: selectedProfile,
-      section: link.closest("section,header")?.id
+      section: link.closest("section,header")?.id,
+      promotion: link.dataset.promo || null
     });
   });
 });
@@ -285,7 +286,7 @@ let submitting = false;
 
 // Sin receptor configurado, en ACA se ofrece un canal real antes de pedir datos.
 const contactFallback = document.querySelector(".contact-unavailable");
-if (contactFallback && !form.getAttribute("action")?.trim()) {
+if (contactFallback && !form.hasAttribute("data-prueba") && !form.getAttribute("action")?.trim()) {
   form.hidden = true;
   contactFallback.hidden = false;
 }
@@ -327,7 +328,7 @@ form.addEventListener("submit", async event => {
   if (submitting || !selectedProfile || !validateContact()) return;
   const destination = form.getAttribute("action")?.trim();
   if (!destination) {
-    if (location.hostname === "devdamig-dev.github.io" || ["localhost", "127.0.0.1"].includes(location.hostname)) {
+    if (form.hasAttribute("data-prueba")) {
       trackEvent("aca_form_submit_preview", { profile: selectedProfile });
       statusMessage.textContent = "Datos válidos. Esta vista de prueba no envía la consulta.";
     } else {
