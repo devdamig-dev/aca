@@ -169,20 +169,26 @@ body[data-profile="aventuras"] .feature-track{gap:16px;margin-inline:calc(0px - 
 .join-steps li{display:flex;align-items:center;gap:29px;font-size:20px;font-weight:700;counter-increment:step}
 .join-steps li::before{content:counter(step);display:grid;place-items:center;flex:none;width:46px;height:49px;color:white;border-radius:12px;background:var(--warm);font-size:22px;font-weight:900}
 .next-plan__button{min-width:246px}
-.starting-options{width:100%;display:grid;gap:12px;margin-top:32px;font-size:20px}
-.starting-option,.discount-note{display:flex;align-items:center;gap:18px;min-height:78px;padding:14px 20px;background:var(--rule);border:1px solid transparent;border-radius:12px}
-.starting-option{font-weight:700;text-decoration:none;overflow-wrap:anywhere}
-.starting-option:hover{text-decoration:underline}
-.plan-terms{justify-self:start;order:2;font-size:16px;text-underline-offset:3px;padding:4px 0}
-.quote-value,.discount-note--extra{display:none}
-.starting-option:has([data-aca]:not(:empty)) .quote-value{display:inline}
-.starting-option:has([data-aca]:not(:empty)) .quote-fallback{display:none}
-.discount-note--extra:not(:has(:empty)){display:flex}
+.starting-options{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px;font-size:20px}
+.starting-option,.discount-note{display:flex;align-items:center;gap:18px;min-height:78px;padding:14px 20px;background:var(--rule);border:1px solid transparent;border-radius:12px;overflow-wrap:anywhere;font-weight:700}
 .vehicle{width:38px;height:38px;flex:none;background:center/contain no-repeat}
 .vehicle--moto{background-image:url(../assets/v2/icons/motorcycle.svg)}
 .vehicle--car{background-image:url(../assets/v2/icons/car.svg)}
-.discount-note{overflow-wrap:anywhere;background:linear-gradient(var(--red),var(--red)) padding-box,var(--rim) border-box;color:white;min-width:min(477px,100%);width:max-content;max-width:100%;box-shadow:var(--shadow);font-weight:700}
-.discount-note strong{flex:none;max-width:100%;overflow-wrap:anywhere;font-size:27px}
+.quote-value,.quote-fallback{margin-left:auto;text-align:right}
+.quote-value{font-weight:500}
+.quote-value strong{font-weight:850;font-variant-numeric:tabular-nums}
+.quote-fallback{display:none;text-underline-offset:3px;font-size:.9em}
+.starting-option:has([data-aca]:empty) .quote-value{display:none}
+.starting-option:has([data-aca]:empty) .quote-fallback{display:inline}
+.discount-note{justify-content:space-between;flex-wrap:wrap;gap:6px 14px;background:linear-gradient(var(--red),var(--red)) padding-box,var(--rim) border-box;color:white;box-shadow:var(--shadow)}
+.discount-note strong{font-size:clamp(21px,1.9vw,24px);font-weight:850;line-height:1.2}
+.discount-note strong span{display:inline-block;max-width:100%}
+.discount-note>span{font-size:18px}
+.plan-terms{order:2;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px;padding-top:4px}
+.plan-terms p{width:100%;color:#474747}
+.plan-terms a{text-underline-offset:3px;padding:4px 0}
+[data-landing="pauta"] .terms-rate,.discount-note--extra:has([data-aca]:empty),
+.starting-options:has(.discount-note--extra [data-aca]:empty) :is(.terms-rate,.terms-extra,.plan-terms p){display:none}
 .next-plan__photo{position:relative;overflow:hidden;border-radius:12px;min-height:973px}
 .next-plan__photo img{position:absolute;width:100%;height:100%;object-fit:cover}
 @media(min-width:1101px){
@@ -366,8 +372,9 @@ body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
   .feature-card p,.assistance-card p{font-size:16px;line-height:1.4}
   .next-plan{padding-block:88px}
   .join-steps li{gap:16px;font-size:18px}
-  .starting-option,.discount-note{font-size:18px;gap:12px;padding:12px}
-  .discount-note strong{font-size:23px}
+  .starting-option,.discount-note{font-size:18px;gap:6px 12px;padding:12px}
+  .discount-note strong{font-size:20px}
+  .discount-note>span{font-size:16px}
   .benefit-card{padding-inline:16px}
   .benefit-card h3{font-size:18px}
   .alliance-card{padding:16px}
@@ -446,8 +453,10 @@ body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
   .join-steps li{font-size:20px;line-height:1.35;gap:clamp(16px,7.44vw,29px)}
   .starting-options,body[data-profile="autonomia"] .starting-options{margin-top:24px}
   .starting-option,.discount-note{font-size:clamp(16px,4.8vw,20px);padding:14px 18px}
-  .discount-note{width:100%;order:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;min-height:109px;min-width:min(348px,100%);font-size:clamp(16px,4.62vw,18px)}
-  .discount-note strong{font-size:20px}
+  .discount-note{order:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;min-height:109px}
+  .discount-note strong{font-size:clamp(16px,5vw,20px)}
+  .discount-note>span{font-size:clamp(16px,4.62vw,18px)}
+  .plan-terms{font-size:15px;gap:4px 16px}
   .next-plan__photo,body[data-profile="autonomia"] .next-plan__photo{min-height:0;aspect-ratio:358/655;max-height:760px}
   .benefits h2{line-height:1.375;text-wrap:balance}
   .benefits .eyebrow{line-height:24px}

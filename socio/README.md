@@ -3,9 +3,9 @@
 | Vista de revisión | Destino en ACA | Contenido |
 | --- | --- | --- |
 | [Pauta](https://devdamig-dev.github.io/aca/socio/) | [Siempre es mejor ser socio](https://promo.aca.org.ar/siempre-es-mejor-ser-socio/) | 25% durante 12 meses, sin carrusel de reseñas ni instructivo de auxilio |
-| [IA](https://devdamig-dev.github.io/aca/socio/ia/) | [Por qué ser socio ACA](https://www.aca.org.ar/promociones/por-que-ser-socio-aca/) | Versión extendida con auxilio, reseñas y espacio para la segunda promoción |
+| [IA](https://devdamig-dev.github.io/aca/socio/ia/) | [Por qué ser socio ACA](https://www.aca.org.ar/promociones/por-que-ser-socio-aca/) | 25% por 12 meses o 50% los primeros 3 meses, con auxilio y reseñas |
 
-[Diseño de referencia](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=95-132) · [Asociación](https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C) · [Bases y condiciones](https://www.aca.org.ar/condiciones/marketing-y-medios/)
+[Diseño de referencia](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=95-132) · [Asociación](https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C) · [Bases del 25%](https://www.aca.org.ar/condiciones/marketing-y-medios/) · [Bases del 50%](https://www.aca.org.ar/condiciones/debito-automatico/)
 
 «Quiero asociarme» y «Asociate hoy» abren el alta del ACA. «Quiero saber más» lleva al selector. La elección habilita el resto de la página. Cambiar el perfil mantiene los valores de las promociones, los datos escritos y las UTM. Las cinco preguntas frecuentes conservan la redacción específica de la campaña.
 
@@ -30,8 +30,10 @@ Cada directorio de entrega incluye sus propios recursos. El de Pauta va en el do
 Cada valor es texto HTML con una clave estable en `data-aca`. El servidor puede escribirlo directamente con escape HTML. Para actualizarlo en el navegador, llamar después de la carga de app.js a `window.ACASocios.actualizar(valores)` con un objeto de cadenas. Se reemplazan mediante textContent todas las apariciones de cada clave, incluidas las variantes de escritorio y celular. Los datos del servidor tienen que venir formateados, con pesos, separadores o porcentajes cuando correspondan.
 
 ```js
-// Ejemplo con los textos iniciales del diseño
+// Los dos importes llegan como textos ya formateados por ACA.
 window.ACASocios.actualizar({
+  "cuota-moto": importeMoto,
+  "cuota-auto": importeAuto,
   "globo-combustible": "Hasta $18.000 por mes",
   "globo-lubricantes": "Tope mensual $370.000",
   "descuento-combustible": "5%"
@@ -47,7 +49,17 @@ window.ACASocios.actualizar({
 | Promoción principal | `promo-descuento`, `promo-plazo` |
 | Segunda promoción solo en IA | `promo-2-descuento`, `promo-2-plazo` |
 
-Cada cuota vacía muestra un acceso a la calculadora del alta. Al cargar el importe aparece «Desde» con ese valor. La segunda oferta se muestra cuando están completos ambos textos. Antes de activarla, confirmar vigencia, bases y código de asociación. Las claves de texto no cambian el destino de los enlaces. Se puede retirar la segunda oferta o una cuota pasando una cadena vacía. Los cambios en el navegador duran hasta recargar. Para mantenerlos, la fuente de ACA debe proveerlos en cada carga.
+Las dos cuotas y los seis globos también tienen un `id` idéntico a su clave. Si el script de ACA ya trabaja por ID, puede escribir después de que exista el HTML, sin depender de app.js.
+
+```js
+document.getElementById("cuota-moto").textContent = importeMoto
+document.getElementById("cuota-auto").textContent = importeAuto
+document.getElementById("globo-lubricantes").textContent = "Tope mensual $370.000"
+```
+
+En las cuotas, enviar solo el importe con el signo $ y los separadores. «Desde» ya forma parte del HTML. En los globos se reemplaza la frase completa. La revisión muestra `$XX.XXX` como ejemplo de espacio. En la entrega, si falta el importe, se ve «Consultá la cuota» con un enlace al alta. Al recibir el valor, aparece «Desde» con el importe. Los cambios en el navegador duran hasta recargar. La fuente de ACA debe proveer los datos en cada carga.
+
+El plazo forma parte del descuento. Usar «por 12 meses» en `promo-plazo` y «los primeros 3 meses» en `promo-2-plazo`. Las promociones son alternativas. Para retirar la segunda oferta y sus bases, enviar una cadena vacía en `promo-2-plazo`. Los botones generales mantienen el código de alta `323B3C`. Antes de publicar IA, confirmar con ACA el enlace del 50%. Ninguna clave de texto modifica los enlaces.
 
 ## Contacto y Salesforce
 

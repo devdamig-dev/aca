@@ -25,6 +25,7 @@ def render(version, delivery):
     if not delivery and version == 'ia':
         meta.append('<base href="../">')
     for key, value in dict(version=version, titulo=title, canonical=url, asociacion=ALTA,
+                           importe='' if delivery else '$XX.XXX',
                            metadatos='\n  '.join(meta)).items():
         html = html.replace('{{'+key+'}}', value)
     if '{{' in html or html.count('GTM-N66LS8') != (2 if delivery else 0):

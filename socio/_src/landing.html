@@ -20,7 +20,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v2/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v2/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./css/styles.css?v=socios-2312">
+  <link rel="stylesheet" href="./css/styles.css?v=socios-2812">
 </head>
 <body>
   <!-- ACA -->
@@ -103,21 +103,37 @@
         </ol>
         <a class="button button--yellow next-plan__button" data-action="join" href="{{asociacion}}">Asociate hoy</a>
         <div class="starting-options">
-          <div class="discount-note"><strong data-aca="promo-descuento">25% OFF</strong><span data-aca="promo-plazo">Asociándote ahora por 12 meses</span></div>
+          <div class="discount-note">
+            <strong><span data-aca="promo-descuento">25% OFF</span> <span data-aca="promo-plazo">por 12 meses</span></strong>
+            <span>Asociándote ahora</span>
+          </div>
           <!-- IA -->
-          <div class="discount-note discount-note--extra"><strong data-aca="promo-2-descuento"></strong><span data-aca="promo-2-plazo"></span></div>
+          <div class="discount-note discount-note--extra">
+            <strong><span data-aca="promo-2-descuento">50% OFF</span> <span data-aca="promo-2-plazo">los primeros 3 meses</span></strong>
+            <span>Con pago recurrente</span>
+          </div>
           <!-- /IA -->
-          <a class="starting-option" data-action="join" href="{{asociacion}}">
-            <span class="vehicle vehicle--moto" role="img" aria-label="Moto"></span>
-            <span class="quote-fallback"><span aria-hidden="true">Moto · </span>Calculá tu cuota</span>
-            <span class="quote-value"><span>Desde </span><strong data-aca="cuota-moto"></strong></span>
-          </a>
-          <a class="starting-option" data-action="join" href="{{asociacion}}">
-            <span class="vehicle vehicle--car" role="img" aria-label="Auto"></span>
-            <span class="quote-fallback"><span aria-hidden="true">Auto · </span>Calculá tu cuota</span>
-            <span class="quote-value"><span>Desde </span><strong data-aca="cuota-auto"></strong></span>
-          </a>
-          <a class="plan-terms" href="https://www.aca.org.ar/condiciones/marketing-y-medios/" target="_blank" rel="noopener noreferrer">Bases y condiciones</a>
+          <div class="starting-option">
+            <span class="vehicle vehicle--moto" aria-hidden="true"></span>
+            <span class="quote-label">Moto</span>
+            <span class="quote-value">Desde <strong id="cuota-moto" data-aca="cuota-moto">{{importe}}</strong></span>
+            <a class="quote-fallback" data-action="join" href="{{asociacion}}">Consultá la cuota</a>
+          </div>
+          <div class="starting-option">
+            <span class="vehicle vehicle--car" aria-hidden="true"></span>
+            <span class="quote-label">Auto</span>
+            <span class="quote-value">Desde <strong id="cuota-auto" data-aca="cuota-auto">{{importe}}</strong></span>
+            <a class="quote-fallback" data-action="join" href="{{asociacion}}">Consultá la cuota</a>
+          </div>
+          <div class="plan-terms">
+            <!-- IA -->
+            <p>Promociones no acumulables.</p>
+            <!-- /IA -->
+            <a href="https://www.aca.org.ar/condiciones/marketing-y-medios/" target="_blank" rel="noopener noreferrer">Bases y condiciones<span class="terms-rate"> del 25%</span></a>
+            <!-- IA -->
+            <a class="terms-extra" href="https://www.aca.org.ar/condiciones/debito-automatico/" target="_blank" rel="noopener noreferrer">Bases y condiciones del 50%</a>
+            <!-- /IA -->
+          </div>
         </div>
       </div>
       <div class="next-plan__photo">
@@ -134,27 +150,27 @@
       <div class="benefit-grid" id="benefit-grid" tabindex="0" role="region" aria-label="Descuentos de socios">
         <article class="benefit-card">
           <img data-benefit-img="combustible" loading="lazy" alt="">
-          <strong class="benefit-badge" data-aca="globo-combustible">Hasta $18.000 por mes</strong>
+          <strong class="benefit-badge" id="globo-combustible" data-aca="globo-combustible">Hasta $18.000 por mes</strong>
           <div class="benefit-card__content"><h3><span class="benefit-desktop">Combustible <span data-aca="descuento-combustible">5%</span> OFF</span><span class="benefit-mobile">Combustible</span></h3><p><span class="benefit-desktop">En nuestra Red de Estaciones. Acumulable con promociones bancarias.</span><span class="benefit-mobile"><span data-aca="descuento-combustible">5%</span> de descuento en Combustibles en nuestra Red de Estaciones, acumulable con promociones bancarias.</span></p></div>
         </article>
         <article class="benefit-card">
           <img data-benefit-img="supermercados" loading="lazy" alt="">
-          <strong class="benefit-badge" data-aca="globo-supermercados">Tope mensual $15.000</strong>
+          <strong class="benefit-badge" id="globo-supermercados" data-aca="globo-supermercados">Tope mensual $15.000</strong>
           <div class="benefit-card__content"><h3>Supermercados y Compras</h3><p><span class="benefit-desktop">Accedé a <span data-aca="descuento-supermercados">15%</span> de descuento en más de 1.000 comercios.</span><span class="benefit-mobile">Con Bonda, nuestro Programa de Beneficios, accedé a <span data-aca="descuento-supermercados">15%</span> de descuento en comercios y compras habituales.</span></p></div>
         </article>
         <article class="benefit-card">
           <img data-benefit-img="hoteles" loading="lazy" alt="">
-          <strong class="benefit-badge" data-aca="globo-hoteles">Sin tope</strong>
+          <strong class="benefit-badge" id="globo-hoteles" data-aca="globo-hoteles">Sin tope</strong>
           <div class="benefit-card__content"><h3><span class="benefit-desktop">Red Hotelera <span data-aca="descuento-hoteles">30%</span> OFF</span><span class="benefit-mobile">Viajes y Hoteles</span></h3><p><span class="benefit-desktop">En toda nuestra red, en todo el país.</span><span class="benefit-mobile"><span data-aca="descuento-hoteles">30%</span> de descuento en nuestra Red Hotelera para disfrutar de nuevos destinos.</span></p></div>
         </article>
         <article class="benefit-card">
           <img data-benefit-img="pic" loading="lazy" alt="">
-          <strong class="benefit-badge" data-aca="globo-pic">Ahorrá hasta $38.000</strong>
+          <strong class="benefit-badge" id="globo-pic" data-aca="globo-pic">Ahorrá hasta $38.000</strong>
           <div class="benefit-card__content"><h3>Permiso Internacional de Conducir <span data-aca="descuento-pic">75%</span> OFF</h3><p>Obtené tu PIC con descuentos y sin cargos de gestión.</p></div>
         </article>
         <article class="benefit-card">
           <img data-benefit-img="salidas" loading="lazy" alt="">
-          <strong class="benefit-badge" data-aca="globo-salidas">Hasta 20% OFF</strong>
+          <strong class="benefit-badge" id="globo-salidas" data-aca="globo-salidas">Hasta 20% OFF</strong>
           <div class="benefit-card__content"><h3>Salidas y Experiencias</h3><p>Gastronomía, entretenimiento y actividades para compartir.</p></div>
         </article>
         <article class="benefit-card">
@@ -162,7 +178,7 @@
             <source media="(max-width: 760px)" srcset="./assets/benefit-autonomia-auto.png">
             <img data-benefit-img="boxes" loading="lazy" alt="">
           </picture>
-          <strong class="benefit-badge" data-aca="globo-lubricantes">Tope mensual $370.000</strong>
+          <strong class="benefit-badge" id="globo-lubricantes" data-aca="globo-lubricantes">Tope mensual $370.000</strong>
           <div class="benefit-card__content"><h3><span class="benefit-desktop">Lubricantes <span data-aca="descuento-lubricantes">10%</span> OFF</span><span class="benefit-mobile">Servicios del auto</span></h3><p><span class="benefit-desktop">Acumulable con promociones bancarias, con tope mensual.</span><span class="benefit-mobile"><span data-aca="descuento-lubricantes">10%</span> de descuento en Lubricantes y Tiendas de nuestra Red de Estaciones, acumulable con promociones bancarias.</span></p></div>
         </article>
       </div>
