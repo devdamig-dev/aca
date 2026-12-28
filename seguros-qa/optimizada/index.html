@@ -90,7 +90,7 @@
  .section__cta{ margin-top: 26px; display: flex; justify-content: center; }
  .header{ position: sticky; top: 0; z-index: 50; background: var(--black); color: var(--white); height: var(--header-h); display: grid; align-items: center; }
  .header__inner{ display: flex; align-items: center; justify-content: space-between; gap: 18px; }
- .header__logo{ height: 80px; width: auto; display: block; margin-left: -15px; }
+ .header__logo, .footer__brand img{ height: 80px; width: auto; display: block; margin-left: -15px; }
  .nav{ display: flex; align-items: center; gap: 30px; }
  .nav__link{ color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500; }
  .nav__link:hover{ color: #fff; }
@@ -163,7 +163,6 @@
  .section--legal{ padding: 62px 0 22px; background: #111; color: rgba(255,255,255,.75); }
  .legal{ margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; font-size: 12px; line-height: 1.6; }
  .footer{ background: #111; color: rgba(255,255,255,.7); padding: 22px 0 30px; }
- .footer__brand img{ width: 350px; margin-left: -30px; }
  .footer__inner{ display: grid; gap: 14px; }
  .footer__bottom{ display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(250, 250, 250, 0.25); padding-top: 20px; gap: 14px; flex-wrap: wrap; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; font-size: 12px; }
  .footer__link{ color: rgba(255,255,255,.8); text-decoration: none; }
@@ -172,7 +171,7 @@
  .header__inner, .nav{ display: flex; align-items: center; justify-content: space-between; gap: 12px; }
  .nav__cta{ padding: 10px 14px; line-height: 1; white-space: nowrap; border-radius: 999px; }
  .nav__link{display: none;}
- .brand img, .header__logo{ max-height: 56px; height: auto; display: block; }
+ .brand img, .header__logo, .footer__brand img{ max-height: 56px; height: auto; display: block; }
  .hero__inner{ grid-template-columns: 1fr; }
  .hero__shield{ margin-inline: auto; }
  .hero__lead {font-size: 22px;}
@@ -201,9 +200,8 @@
  .photo img,.photo svg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
  .cta__bg-img{position:relative}
  .split__media{aspect-ratio:1;min-height:0;height:auto}
- .footer__brand img{max-width:100%;height:auto}
  @media(max-width:980px){ .offer .note{display:none}
- .header__logo{width:clamp(98px,31vw,130px);height:auto;margin-left:-6px}
+ .header__logo, .footer__brand img{width:clamp(98px,31vw,130px);height:auto;margin-left:-6px}
  .nav__cta{font-size:clamp(11px,3.3vw,15px);padding:0 11px}
  .hero{padding:36px 0 28px}
  .hero__content{margin:0}
@@ -229,7 +227,6 @@
 .hero__inner,.split,.cards-3,.footer__inner{grid-auto-columns:minmax(0,1fr)}
 .hero__inner>*,.split>*,.cards-3>*,.footer__inner>*{min-width:0}
 .hero__visual picture{min-width:0}
-.footer__brand img{margin-left:-4%}
 .panel__items{grid-template-columns:minmax(0,1fr)}.panel-item__content{min-width:0;overflow-wrap:anywhere}.panel-item{min-width:0}.panel-item__img{width:100%;max-width:100%}.cta__bg-img picture{display:block;width:100%;height:100%}
 .cta__bg:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
 </style>
