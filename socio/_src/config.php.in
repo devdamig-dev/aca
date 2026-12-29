@@ -6,16 +6,20 @@ return [
     'pruebas' => true,
     'alta_25' => '{{asociacion}}',
     <!-- IA -->
-    // Provisorio. Verificar campaña y atribución antes de habilitar en producción.
+    // Enlace del 50% confirmado por ACA.
     'alta_50' => '{{asociacion50}}',
-    'alta_50_confirmada' => false,
+    'alta_50_confirmada' => true,
     'mostrar_resenas' => false,
     <!-- /IA -->
     // Ruta relativa a la raíz del mismo dominio. Dejar vacía hasta conectar Salesforce.
     'receptor_contacto' => '',
     'textos' => [
+        // Cargar el importe final con $ y separadores. La página agrega «desde».
+        <!-- IA -->
+        'cuota-25' => '',
+        'cuota-50' => '',
+        <!-- /IA -->
         <!-- PAUTA -->
-        // Incluir el signo $ y los separadores, sin la palabra «Desde».
         'cuota-moto' => '',
         'cuota-auto' => '',
         <!-- /PAUTA -->

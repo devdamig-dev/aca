@@ -40,8 +40,7 @@ def render(version, delivery):
     if version == 'ia' and not delivery:
         meta.append('<base href="../">')
     valores = dict(version=version, titulo=title, canonical=url, asociacion=ALTA,
-                   asociacion50=ALTA_50, moto='$XX.XXX', auto='$XX.XXX',
-                   paso_promo='Elegí la promoción que más te convenga.',
+                   asociacion50=ALTA_50,
                    ocultar_resenas=' hidden data-ejemplos', formulario=' data-prueba')
     config = ''
     if delivery:
@@ -59,11 +58,14 @@ def render(version, delivery):
         config = config.replace('{{globos}}', '\n        '.join(f"'{key}' => {literal_php(value)}," for key, value in globos))
         html = secciones((src / 'inicio.php.in').read_text(encoding='utf-8'), version, True) + html
         valores.update(asociacion='<?= $esc($alta25) ?>', asociacion50='<?= $esc($alta50) ?>',
-                       paso_promo="""<?= $mostrar50 ? 'Elegí la promoción que más te convenga.' : 'Seleccioná la promoción para asociarte.' ?>""",
                        ocultar_resenas="""<?= $mostrarResenas ? '' : ' hidden' ?>""",
                        formulario="""<?php if ($pruebas): ?> data-prueba<?php elseif ($mostrarFormulario): ?> action="<?= $esc($receptor) ?>"<?php else: ?> hidden<?php endif; ?>""")
-        for vehiculo in ('moto', 'auto'):
-            valores[vehiculo] = f"""<?= $texto('cuota-{vehiculo}') ?: ($pruebas ? '$XX.XXX' : '') ?>"""
+    cuotas = ('cuota-25', 'cuota-50') if version == 'ia' else ('cuota-moto', 'cuota-auto')
+    for clave in cuotas:
+        valores[clave] = '$XX.XXX'
+        if delivery:
+            valores[clave] = (f"<?php if ($pruebas && $texto('{clave}') === ''): ?>$XX.XXX"
+                              f"<?php else: ?><?= $texto('{clave}') ?><?php endif; ?>")
     valores['metadatos'] = '\n  '.join(meta)
     for key, value in valores.items():
         html = html.replace('{{'+key+'}}', value)

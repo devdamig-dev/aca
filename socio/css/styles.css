@@ -174,12 +174,10 @@ body[data-profile="aventuras"] .feature-track{gap:16px;margin-inline:calc(0px - 
 .vehicle{width:38px;height:38px;flex:none;background:center/contain no-repeat}
 .vehicle--moto{background-image:url(../assets/v2/icons/motorcycle.svg)}
 .vehicle--car{background-image:url(../assets/v2/icons/car.svg)}
-.quote-value,.quote-fallback{margin-left:auto;text-align:right}
-.quote-value{font-weight:500}
+.quote-value{margin-left:auto;text-align:right;font-weight:500;min-width:0}
 .quote-value strong{font-weight:850;font-variant-numeric:tabular-nums}
-.quote-fallback{display:none;text-underline-offset:3px;font-size:.9em}
-.starting-option:has([data-aca]:empty) .quote-value{display:none}
-.starting-option:has([data-aca]:empty) .quote-fallback{display:inline}
+/* Si Sistemas todavía no cargó la cuota, ocultar también «desde». */
+.quote-value:has(strong:empty),.promo-price:has(strong:empty){display:none}
 .discount-note{justify-content:space-between;flex-wrap:wrap;gap:6px 14px;background:linear-gradient(var(--red),var(--red)) padding-box,var(--rim) border-box;color:white;box-shadow:var(--shadow)}
 .discount-note strong{font-size:clamp(21px,1.9vw,24px);font-weight:850;line-height:1.2}
 .discount-note strong span{display:inline-block;max-width:100%}
@@ -190,11 +188,14 @@ body[data-profile="aventuras"] .feature-track{gap:16px;margin-inline:calc(0px - 
 .promo-option{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:20px 22px;background:var(--rule);border:1px solid transparent;border-radius:12px;box-shadow:0 3px 6px #00000012}
 .promo-option h3{font-size:clamp(21px,4cqw,25px);line-height:1.22;color:var(--red);text-transform:none;overflow-wrap:anywhere}
 .promo-option h3 span{display:inline-block;max-width:100%}
-.promo-option p{font-size:18px;font-weight:650;margin-top:5px}
+.promo-option p{font-size:18px;font-weight:650;margin-top:5px;overflow-wrap:anywhere}
+.promo-price{display:inline-block;max-width:100%}
+.promo-price strong{font-weight:850;font-variant-numeric:tabular-nums}
+.promo-option .promo-payment{font-size:15px;font-weight:500;margin-top:2px}
 .promo-option .button{grid-column:2;grid-row:1/3;padding-inline:22px;min-width:202px;font-size:15px;font-weight:750}
 .promo-terms{width:fit-content;font-size:15px;text-underline-offset:3px;padding:3px 0}
 .promo-exclusivity{font-size:16px;color:#474747}
-.promo-option--extra:has([data-aca]:empty),.promo-option--extra:has([data-aca]:empty)+.promo-exclusivity{display:none}
+.promo-option--extra:has(h3 [data-aca]:empty),.promo-option--extra:has(h3 [data-aca]:empty)+.promo-exclusivity{display:none}
 @container (max-width: 620px){
   .promo-option{padding:16px;column-gap:12px}
   .promo-option .button{min-width:176px;padding-inline:14px;font-size:14px}

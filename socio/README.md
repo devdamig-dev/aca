@@ -7,13 +7,14 @@
 
 [Diseño de referencia](https://www.figma.com/design/JNI4aFQ7pVd3xB5lYZPA6H/Partner?node-id=95-132) · [Asociación](https://www.aca.org.ar/aca/socios/asociacion/?id=323B3C) · [Bases del 25%](https://www.aca.org.ar/condiciones/marketing-y-medios/) · [Bases del 50%](https://www.aca.org.ar/condiciones/debito-automatico/)
 
-En IA, cada promoción incluye su botón de alta y sus bases. El primer paso invita a elegir una oferta. En Pauta se mantiene «Asociate hoy». Hasta 760 px las cuotas de moto y auto van junto al botón y el descuento va debajo. Por encima de ese ancho se ve primero el descuento. Los botones generales conservan el alta original del ACA. «Quiero saber más» lleva al selector. La elección habilita el resto de la página. Cambiar el perfil mantiene los valores de las promociones, los datos escritos y las UTM. Las cinco preguntas frecuentes conservan la redacción específica de la campaña.
+Elegí uno de los tres perfiles para ver la página completa.
+
+- En IA, el primer paso es «Elegí la promoción que más te convenga». Cada promo tiene su cuota, su botón y sus bases. El 50% requiere pago recurrente.
+- En Pauta, Moto y Auto tienen valores separados. En celular se ven debajo de «Asociate hoy». En escritorio se ven debajo del descuento.
 
 ## Preparar los archivos
 
-La plantilla común es [landing.html](_src/landing.html). Los marcadores IA y PAUTA separan las variantes. ACA y PREVIEW delimitan lo exclusivo de PHP y GitHub Pages, respectivamente. GTM y SEGUNDA se condicionan en el servidor. Las plantillas de PHP están en `_src` junto a la plantilla HTML. Editar ahí los textos compartidos y regenerar las vistas con Python 3 antes de subir los cambios. CSS y JS son comunes. Las páginas generadas se sirven sin Python.
-
-Desde la carpeta `socio`, ejecutar estos comandos según el destino.
+Editá [la plantilla común](_src/landing.html) y corré estos comandos desde la carpeta `socio`. El primero genera los HTML para GitHub Pages. El segundo arma las dos carpetas PHP para probar en un servidor.
 
 ```sh
 # Regenerar index.html e ia/index.html de revisión
@@ -23,14 +24,11 @@ python3 _src/preparar.py
 python3 _src/preparar.py --aca ../../entrega-aca
 ```
 
-Cada directorio incluye `index.php`, `config.php` y sus recursos. Usar PHP 8 o superior, con index.php como documento inicial. Probar en un directorio separado, sin sobrescribir el sitio activo. No se requiere instalar dependencias. En GitHub Pages se sirven solamente las vistas HTML de revisión.
+Cada carpeta tiene su `index.php` y su `config.php`. Usá PHP 8 o superior. Para probar la actualización de topes con Excel, usá el ZIP de Sistemas. Las vistas de GitHub son estáticas.
 
-En `config.php`, mantener `pruebas` en `true` para QA. Ambas vistas solicitan no indexación, no cargan GTM y permiten validar el formulario en el navegador sin enviar datos. Los botones abren el alta real del ACA. No completar altas de prueba en producción.
+Con `pruebas` en `true`, el formulario valida sin enviar datos y GTM queda desactivado. Los botones de asociación abren el sitio del ACA. El enlace de la promoción del 50% y las bases ya están confirmados.
 
-- `alta_25` contiene la URL provista para el 25% y los accesos generales.
-- `alta_50` solo aparece en IA. Se usa provisionalmente el código 3539 de [otra campaña del ACA](https://promo.aca.org.ar/socios/socias/hacete-socia/). Verificar la URL completa, su atribución y el beneficio con ACA. En producción, el segundo bloque solo aparece con `alta_50_confirmada` en `true` y una URL de alta válida y distinta. Durante QA las dos opciones ya están visibles.
-- En producción, `pruebas` en `false` activa el contenedor GTM-N66LS8 en head y su iframe al inicio de body. Pauta mantiene noindex. IA conserva la URL canónica sin esa restricción.
-- Los valores de `textos` se imprimen con escape HTML. Es posible asignar los seis globos y, en Pauta, las dos cuotas desde PHP o desde el navegador.
+En producción, `pruebas` en `false` habilita GTM-N66LS8. Pauta mantiene noindex. IA conserva la URL canónica. La segunda promo requiere `alta_50_confirmada` en `true` y una URL válida y distinta a la del 25%.
 
 ## Actualizar los textos desde Sistemas
 
@@ -52,11 +50,12 @@ window.ACASocios.actualizar({
 | Globos completos | `globo-combustible`, `globo-supermercados`, `globo-hoteles`, `globo-pic`, `globo-salidas`, `globo-lubricantes` |
 | Porcentajes | `descuento-` seguido de combustible, supermercados, hoteles, pic o lubricantes |
 | Alianzas | `descuento-` seguido de sportclub-aca, sportclub, mykeego, hertz, avis, etia-estaciones, etia-cargador, etia-instalacion o etia-red |
-| Cuotas desde, solo Pauta | `cuota-moto`, `cuota-auto` |
+| Cuotas de IA | `cuota-25`, `cuota-50` |
+| Cuotas de Pauta | `cuota-moto`, `cuota-auto` |
 | Promoción principal | `promo-descuento`, `promo-plazo` |
 | Segunda promoción solo en IA | `promo-2-descuento`, `promo-2-plazo` |
 
-Las dos cuotas de Pauta y los seis globos de ambas versiones también tienen un `id` idéntico a su clave. Si el script de ACA ya trabaja por ID, puede escribir después de que exista el HTML, sin depender de app.js.
+Cada cuota y cada globo tienen un `id` igual a su clave. Si el script de ACA ya trabaja por ID, puede escribir después de que exista el HTML, sin depender de app.js.
 
 ```js
 // Solo Pauta
@@ -66,9 +65,11 @@ document.getElementById("cuota-auto").textContent = importeAuto
 document.getElementById("globo-lubricantes").textContent = "Tope mensual $370.000"
 ```
 
-En las cuotas, enviar solo el importe con el signo $ y los separadores. «Desde» ya forma parte del HTML. En los globos se reemplaza la frase completa. Las vistas de revisión y el PHP en pruebas muestran `$XX.XXX` sin importes configurados. En producción, si falta el importe, se ve «Consultá la cuota» con un enlace al alta. Al recibir el valor, aparece «Desde» con el importe. Los cambios en el navegador duran hasta recargar. La fuente de ACA debe proveer los datos en cada carga.
+En `config.php`, buscá `textos` y cargá la cuota final con el signo $ y los puntos de miles. La página agrega «desde». Los cambios hechos desde el navegador duran hasta que recargues.
 
-El plazo forma parte del descuento. Usar «por 12 meses» en `promo-plazo` y «los primeros 3 meses» en `promo-2-plazo`. Las promociones son alternativas. Para retirar la segunda oferta y sus bases, enviar una cadena vacía en `promo-2-plazo`. Los botones generales mantienen el código de alta `323B3C`. Antes de publicar IA, confirmar con ACA el enlace del 50%. Ninguna clave de texto modifica los enlaces.
+Si falta el valor, en pruebas se ve `$XX.XXX`. En producción se ocultan «desde» y el importe. Los botones y las bases siguen visibles.
+
+Para ocultar la segunda promo desde el navegador, dejá vacío `promo-2-plazo`. Los botones generales conservan el código de alta `323B3C`.
 
 ## Contacto y Salesforce
 

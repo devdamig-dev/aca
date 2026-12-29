@@ -37,7 +37,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v2/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v2/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./css/styles.css?v=socios-2812b">
+  <link rel="stylesheet" href="./css/styles.css?v=socios-cuotas-2912">
 </head>
 <body>
   <!-- GTM -->
@@ -118,7 +118,7 @@
           <li>Seleccioná en qué te movés: auto o moto.</li>
           <!-- /PAUTA -->
           <!-- IA -->
-          <li>{{paso_promo}}</li>
+          <li>Elegí la promoción que más te convenga.</li>
           <!-- /IA -->
           <li>Completá tus datos online.</li>
           <li>Confirmá tu alta y empezá a disfrutar de ACA.</li>
@@ -133,14 +133,12 @@
           <div class="starting-option">
             <span class="vehicle vehicle--moto" aria-hidden="true"></span>
             <span class="quote-label">Moto</span>
-            <span class="quote-value">Desde <strong id="cuota-moto" data-aca="cuota-moto">{{moto}}</strong></span>
-            <a class="quote-fallback" data-action="join" href="{{asociacion}}">Consultá la cuota</a>
+            <span class="quote-value">Desde <strong id="cuota-moto" data-aca="cuota-moto">{{cuota-moto}}</strong></span>
           </div>
           <div class="starting-option">
             <span class="vehicle vehicle--car" aria-hidden="true"></span>
             <span class="quote-label">Auto</span>
-            <span class="quote-value">Desde <strong id="cuota-auto" data-aca="cuota-auto">{{auto}}</strong></span>
-            <a class="quote-fallback" data-action="join" href="{{asociacion}}">Consultá la cuota</a>
+            <span class="quote-value">Desde <strong id="cuota-auto" data-aca="cuota-auto">{{cuota-auto}}</strong></span>
           </div>
           <div class="plan-terms">
             <a href="https://www.aca.org.ar/condiciones/marketing-y-medios/" target="_blank" rel="noopener noreferrer">Bases y condiciones</a>
@@ -152,7 +150,7 @@
           <article class="promo-option" aria-labelledby="promo-25">
             <div>
               <h3 id="promo-25"><span data-aca="promo-descuento">25% OFF</span> <span data-aca="promo-plazo">por 12 meses</span></h3>
-              <p>Asociándote ahora</p>
+              <p>Asociándote ahora <span class="promo-price">desde <strong id="cuota-25" data-aca="cuota-25">{{cuota-25}}</strong></span></p>
             </div>
             <a class="button button--yellow" data-action="join" data-promo="25" href="{{asociacion}}"><span>Quiero el <span data-aca="promo-descuento">25% OFF</span></span></a>
             <a class="promo-terms" href="https://www.aca.org.ar/condiciones/marketing-y-medios/" target="_blank" rel="noopener noreferrer" aria-describedby="promo-25">Bases y condiciones</a>
@@ -161,7 +159,8 @@
           <article class="promo-option promo-option--extra" aria-labelledby="promo-50">
             <div>
               <h3 id="promo-50"><span data-aca="promo-2-descuento">50% OFF</span> <span data-aca="promo-2-plazo">los primeros 3 meses</span></h3>
-              <p>Con pago recurrente</p>
+              <p>Asociándote ahora <span class="promo-price">desde <strong id="cuota-50" data-aca="cuota-50">{{cuota-50}}</strong></span></p>
+              <p class="promo-payment">Con pago recurrente</p>
             </div>
             <a class="button button--yellow" data-action="join" data-promo="50" href="{{asociacion50}}"><span>Quiero el <span data-aca="promo-2-descuento">50% OFF</span></span></a>
             <a class="promo-terms" href="https://www.aca.org.ar/condiciones/debito-automatico/" target="_blank" rel="noopener noreferrer" aria-describedby="promo-50">Bases y condiciones</a>
