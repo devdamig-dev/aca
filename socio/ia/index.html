@@ -27,7 +27,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/v2/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/v2/hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./css/styles.css?v=socios-cuotas-2912">
+  <link rel="stylesheet" href="./css/styles.css?v=socios-3012-v4">
 </head>
 <body>
   <header class="hero" id="top">
@@ -53,21 +53,24 @@
       <p class="selector__intro">¿Cuál es tu plan? Elegí tu camino: nosotros estamos acá.</p>
       <div class="profile-grid">
         <button class="profile-option" type="button" data-profile="autonomia" aria-pressed="false" aria-controls="protected-content">
-          <img src="./assets/v2/selector-autonomia.webp" alt="">
+          <img data-selector-src="./assets/v2/selector-autonomia.webp" alt="" decoding="async">
+          <noscript><img src="./assets/v2/selector-autonomia.webp" alt=""></noscript>
           <span class="profile-option__content">
             <strong>Moverte con autonomía</strong>
             <span>Movete a tus tiempos, con más libertad y respaldo.</span>
           </span>
         </button>
         <button class="profile-option" type="button" data-profile="respaldo" aria-pressed="false" aria-controls="protected-content">
-          <img src="./assets/v2/selector-respaldo.webp" alt="">
+          <img data-selector-src="./assets/v2/selector-respaldo.webp" alt="" decoding="async">
+          <noscript><img src="./assets/v2/selector-respaldo.webp" alt=""></noscript>
           <span class="profile-option__content">
             <strong>Contar con respaldo y seguridad</strong>
             <span>Compartí momentos en familia con la tranquilidad de contar con nosotros.</span>
           </span>
         </button>
         <button class="profile-option" type="button" data-profile="aventuras" aria-pressed="false" aria-controls="protected-content">
-          <img src="./assets/v2/selector-aventuras.webp" alt="">
+          <img data-selector-src="./assets/v2/selector-aventuras.webp" alt="" decoding="async">
+          <noscript><img src="./assets/v2/selector-aventuras.webp" alt=""></noscript>
           <span class="profile-option__content">
             <strong>Disfrutar de nuevas aventuras</strong>
             <span>Animate a improvisar nuevos planes, sabiendo que estamos acá.</span>
@@ -204,7 +207,7 @@
         <ul class="review-list" id="review-list" aria-label="Reseñas de la sede central del ACA en Google Maps" tabindex="0" hidden></ul>
         <div class="review-source" id="review-source" hidden>
           <span>Reseñas ordenadas por relevancia en</span>
-          <img width="98" height="18" src="./assets/v2/google-maps.svg" alt="Google Maps">
+          <img width="98" height="18" loading="lazy" src="./assets/v2/google-maps.svg" alt="Google Maps">
           <span id="review-providers" hidden></span>
         </div>
         <template id="review-template">
@@ -351,15 +354,22 @@
         <a href="https://www.aca.org.ar/condiciones/politica-de-privacidad/index.php" target="_blank" rel="noopener">Políticas de Privacidad</a>
         <a href="https://www.aca.org.ar/condiciones/marketing-y-medios/" target="_blank" rel="noopener">Bases y Condiciones</a>
         <div class="social">
-          <a href="https://www.instagram.com/automovilclubar/" aria-label="Instagram de ACA" target="_blank" rel="noopener"><img alt="" width="24" height="24" src="./assets/v2/icons/instagram-logo.svg"></a>
-          <a href="https://www.facebook.com/automovilclubar/" aria-label="Facebook de ACA" target="_blank" rel="noopener"><img alt="" width="24" height="24" src="./assets/v2/icons/facebook-logo.svg"></a>
+          <a href="https://www.instagram.com/automovilclubar/" aria-label="Instagram de ACA" target="_blank" rel="noopener"><img alt="" loading="lazy" width="24" height="24" src="./assets/v2/icons/instagram-logo.svg"></a>
+          <a href="https://www.facebook.com/automovilclubar/" aria-label="Facebook de ACA" target="_blank" rel="noopener"><img alt="" loading="lazy" width="24" height="24" src="./assets/v2/icons/facebook-logo.svg"></a>
         </div>
       </nav>
     </div>
   </footer>
 
   <noscript><p class="noscript">Para elegir tu experiencia y continuar, habilitá JavaScript en tu navegador.</p></noscript>
-  <script src="./js/app.js?v=socios-2812b" defer></script>
-  <script src="./js/reviews.js?v=socios-2812b" defer></script>
+  <script src="./js/app.js?v=socios-3012-v4" defer></script>
+  <script>
+    // En la vista de IA, cargar los ejemplos al elegir un perfil.
+    document.addEventListener("aca:perfil", () => {
+      const script = document.createElement("script");
+      script.src = "./js/reviews.js?v=socios-2812b";
+      document.body.append(script);
+    }, {once: true});
+  </script>
 </body>
 </html>

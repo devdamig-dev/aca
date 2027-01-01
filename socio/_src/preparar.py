@@ -58,7 +58,7 @@ def render(version, delivery):
         config = config.replace('{{globos}}', '\n        '.join(f"'{key}' => {literal_php(value)}," for key, value in globos))
         html = secciones((src / 'inicio.php.in').read_text(encoding='utf-8'), version, True) + html
         valores.update(asociacion='<?= $esc($alta25) ?>', asociacion50='<?= $esc($alta50) ?>',
-                       ocultar_resenas="""<?= $mostrarResenas ? '' : ' hidden' ?>""",
+                       ocultar_resenas='',
                        formulario="""<?php if ($pruebas): ?> data-prueba<?php elseif ($mostrarFormulario): ?> action="<?= $esc($receptor) ?>"<?php else: ?> hidden<?php endif; ?>""")
     cuotas = ('cuota-25', 'cuota-50') if version == 'ia' else ('cuota-moto', 'cuota-auto')
     for clave in cuotas:

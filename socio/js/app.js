@@ -60,6 +60,42 @@ function trackEvent(name, payload) {
   window.dataLayer.push(Object.assign({ event: name, landing }, payload || {}));
 }
 
+// Las tres fotos están debajo de la portada. Anticipar la carga al bajar
+// o al ir directo desde el botón, incluso con teclado o movimiento reducido.
+const profileGrid = document.querySelector(".profile-grid");
+function loadProfilePhotos() {
+  profileGrid.querySelectorAll("img[data-selector-src]").forEach(img => {
+    img.src = img.dataset.selectorSrc;
+    img.removeAttribute("data-selector-src");
+  });
+}
+
+if ("IntersectionObserver" in window) {
+  const cardsObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    loadProfilePhotos();
+    cardsObserver.disconnect();
+  }, {rootMargin: "180px 0px"});
+  cardsObserver.observe(profileGrid);
+
+  const backgroundObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.remove("fondo-pendiente");
+      backgroundObserver.unobserve(target);
+    }
+  }, {rootMargin: "900px 0px"});
+  document.querySelectorAll("#history, #contact").forEach(section => {
+    section.classList.add("fondo-pendiente");
+    backgroundObserver.observe(section);
+  });
+} else {
+  loadProfilePhotos();
+}
+
+profileGrid.addEventListener("focusin", loadProfilePhotos, {once: true});
+document.querySelector('[data-action="learn"]').addEventListener("pointerdown", loadProfilePhotos, {once: true});
+
 function renderProfile(profileId) {
   const profile = PROFILE_DATA[profileId];
   if (!profile) return;
@@ -246,7 +282,10 @@ document.querySelectorAll('[data-action="join"]').forEach(link => {
 });
 document.querySelector('[data-action="learn"]').addEventListener("click", () => {
   if (selectedProfile) navigateTo("profile-intro","profile-title");
-  else navigateTo("selector","selector-title");
+  else {
+    loadProfilePhotos();
+    navigateTo("selector","selector-title");
+  }
 });
 
 const faqItems = document.querySelector(".faq__items");

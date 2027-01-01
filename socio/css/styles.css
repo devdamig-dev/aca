@@ -119,6 +119,7 @@ a{color:inherit}
 .profile-grid,.feature-track,.benefit-grid,.assistance-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .profile-option{position:relative;isolation:isolate;min-height:340px;overflow:hidden;border-radius:13.35px;color:white;background:#1b1b1b;text-align:left;display:flex;align-items:flex-end;box-shadow:4px 3px 3px #0004;transition:box-shadow .2s}
 .profile-option:hover{box-shadow:0 0 0 2px var(--yellow)}
+.profile-option img[data-selector-src]{display:none}
 .profile-option img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 /* La familia ocupa el cuadrante inferior derecho. Cover conserva las proporciones
    y el margen extra deja la separación blanca de la lámina fuera de la tarjeta. */
@@ -233,6 +234,7 @@ body[data-profile="autonomia"] .benefits__period{display:none}
 .benefit-card{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;gap:12px;min-height:229px;padding:14px 22px 20px;overflow:hidden;border-radius:13px;box-shadow:var(--shadow);color:#fff;background:#202020}
 .benefit-card img{position:absolute;top:-1px;left:-1px;z-index:-1;max-width:none;width:102%;height:103%;object-fit:cover}
 .benefit-card picture{display:contents}
+.benefit-badge:empty{display:none}
 .benefit-badge{align-self:flex-end;max-width:100%;margin-right:-8px;overflow-wrap:anywhere;border-radius:30px;padding:8px 16px;color:#111;background:var(--yellow);font-size:16px;line-height:1.35}
 .benefit-mobile{display:none}
 .benefit-card__content{margin-top:auto;text-shadow:0 1px 4px #000b}
@@ -585,6 +587,9 @@ body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
   .mobile-pager button[aria-current]::before{width:24px;background:var(--warm)}
 }
 
+/* Reservar el espacio de las secciones, sin bajar los fondos hasta acercarse. */
+.history.fondo-pendiente,.contact.fondo-pendiente{background-image:none}
+
 /* La foto se mueve dentro de su recorte. El texto y los botones mantienen su espacio. */
 @keyframes hero-pan{from{transform:scale(1.055)}to{transform:scale(1)}}
 @keyframes enter-line{
@@ -633,6 +638,11 @@ body[data-profile="aventuras"] .reviews .eyebrow{color:#ffb556}
     details::details-content{block-size:0;overflow:clip;transition:block-size .28s var(--ease-out),content-visibility .28s allow-discrete}
     details[open]::details-content{block-size:auto}
   }
+}
+/* En celular, el texto y los botones están visibles desde el primer cuadro.
+   Conservamos la animación de la foto, la marca y las secciones siguientes. */
+@media screen and (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .hero h1 span,.hero__brand,.hero__lead,.hero__promise,.hero__actions{animation:none}
 }
 @media screen and (min-width:761px) and (prefers-reduced-motion:no-preference){
   :is(.profile-option,.feature-card,.benefit-card,.alliance-card,.assistance-card):nth-child(3n+2),.stat-card:nth-child(2){--delay:75ms}
